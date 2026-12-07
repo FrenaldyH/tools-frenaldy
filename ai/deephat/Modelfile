@@ -1,0 +1,14 @@
+# DeepHat-V1-7B (formerly WhiteRabbitNeo-V3-7B)
+# Tuned for RTX 4050 Laptop — 5.5 GiB usable VRAM
+FROM hf.co/bartowski/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-GGUF:Q4_K_M
+
+# 8K context: KV cache ~224MB with q8_0, leaves headroom in 5.5 GiB
+PARAMETER num_ctx 8192
+
+# Low temperature: security work needs precision, not creativity
+PARAMETER temperature 0.4
+PARAMETER top_p 0.9
+PARAMETER repeat_penalty 1.05
+
+# Official system prompt from Kindo.ai
+SYSTEM """You are DeepHat, created by Kindo.ai. You are a helpful assistant that is an expert in Cybersecurity and DevOps."""
