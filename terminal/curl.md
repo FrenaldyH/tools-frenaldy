@@ -1,161 +1,47 @@
 # curl
 
-> Klien HTTP dari terminal — mengirim request & mengambil data dari URL/API tanpa browser. Pisau serbaguna untuk jaringan & API.
+> Klien HTTP dari terminal: panggil API, unduh file, cek endpoint tanpa browser.
+
+Terpasang di `/usr/bin/curl`, tanpa konfigurasi. Default: GET, body dicetak ke layar.
 
 ---
 
-# 🎯 Tujuan
-
-Melakukan request HTTP(S) dari command line: ambil halaman, unduh file, panggil
-API (GET/POST), kirim header/data — semua tanpa GUI.
-
----
-
-# 🤔 Kapan saya menggunakannya?
-
-- Menguji/memanggil API (REST) dan melihat responnya.
-- Mengunduh file dari URL.
-- Cek cepat apakah sebuah endpoint hidup / mengembalikan apa.
-- Mengambil info dari layanan (mis. cek IP publik: `curl ifconfig.me`).
-
----
-
-# ❌ Kapan TIDAK digunakan?
-
-- Butuh sesi browser penuh (JS, login interaktif) → pakai browser.
-- Analisis paket level rendah → [tcpdump](../cyber/tcpdump.md).
-
----
-
-# 🧠 Mental Model
-
-```
-   curl <URL> ──kirim request HTTP──► server ──respon──► tampil di terminal
-```
-
-Secara default `curl` melakukan **GET** dan mencetak body respon ke layar.
-Flag-flag mengubah metode, menambah header/data, atau menyimpan hasil.
-
----
-
-# ⚙️ Konfigurasi Saya
-
-Tidak perlu konfigurasi. Terpasang di `/usr/bin/curl`.
-
----
-
-# ⭐ Level 1 (Wajib)
-
-```bash
-curl https://contoh.com            # GET, cetak body
-curl -O https://situs/file.zip     # unduh, simpan pakai nama asli
-curl -o hasil.html https://contoh.com   # unduh, nama sendiri
-curl -L https://bit.ly/xxx         # ikuti redirect (301/302)
-curl -I https://contoh.com         # HANYA header respon
-```
-
----
-
-# 🚀 Level 2 (Sering)
-
-## Panggil API (POST + data + header)
-
-```bash
-curl -X POST https://api/endpoint \
-  -H "Content-Type: application/json" \
-  -d '{"nama":"fren"}'
-```
-
-`-d` otomatis menjadikannya POST. `-H` menambah header.
-
-## Senyap + gabung dengan jq
-
-```bash
-curl -s https://api/data | jq '.'   # -s = tanpa progress bar, rapi untuk pipe
-```
-
-## Autentikasi & info tambahan
-
-```bash
-curl -u user:pass https://api          # basic auth
-curl -s -w "\n%{http_code}\n" https://contoh.com   # tampilkan status code
-```
-
----
-
-# 💻 Workflow
-
-Perlu data dari URL/API → `curl` (tambah `-s` bila mau di-pipe) → salurkan ke
-[jq](jq.md) kalau JSON → olah/lihat hasil.
-
----
-
-# 🤝 Integrasi
-
-## jq
-
-Pasangan klasik: `curl` mengambil JSON, [jq](jq.md) menyaring/merapikannya.
-`curl -s <api> | jq '.field'`.
-
----
-
-# ⚠️ Kesalahan yang Sering Terjadi
-
-## Salah
-
-URL berisi `&` tanpa tanda kutip → shell salah artikan.
-
-Selalu bungkus URL dengan tanda kutip: `curl "https://x?a=1&b=2"`.
-
-## Salah
-
-Heran redirect tak diikuti.
-
-Tambahkan `-L` agar `curl` mengikuti redirect.
-
-## Salah
-
-Mengira respon terenkripsi bisa "dibaca mentah".
-
-`curl` menangani TLS; yang Anda lihat sudah didekripsi. Untuk paket mentah, itu ranah tcpdump.
-
----
-
-# 🎨 Filosofi Saya
-
-`curl` untuk **menguji & mengambil**, bukan menyerang. Saya pakai ke endpoint
-milik/izin sendiri atau layanan publik yang memang untuk diakses.
-
----
-
-# 🧠 Tips
-
-Untuk skrip/pipe, biasakan `-s` (senyap) agar output bersih. `-w "%{http_code}"`
-cepat untuk cek status tanpa membaca seluruh body.
-
----
-
-# 📌 Ringkasan
+## 1. Perintah harian
 
 | Saya ingin... | Perintah |
-|--------------|----------|
-| GET body | `curl <url>` |
-| Unduh (nama asli) | `curl -O <url>` |
-| Unduh (nama sendiri) | `curl -o <file> <url>` |
+|---|---|
+| GET dan lihat body | `curl https://contoh.com` |
+| Unduh, nama asli / nama sendiri | `curl -O <url>` / `curl -o hasil.html <url>` |
 | Ikuti redirect | `curl -L <url>` |
-| Lihat header | `curl -I <url>` |
-| POST JSON | `curl -X POST -H "Content-Type: application/json" -d '{...}' <url>` |
-| Senyap + jq | `curl -s <api> \| jq '.'` |
-| Status code | `curl -s -w "%{http_code}" <url>` |
+| Hanya header | `curl -I <url>` |
+| Senyap untuk pipe | `curl -s <api> \| jq .` |
+| POST JSON | `curl -X POST <url> -H 'Content-Type: application/json' -d '{"a":1}'` |
+| Kirim berkas (multipart) | `curl <url> -F file=@a.wav -F model=x` |
+| Pakai token | `curl <url> -H "Authorization: Bearer $TOKEN"` |
+| Hanya status code / waktu | `curl -s -o /dev/null -w '%{http_code} %{time_total}s\n' <url>` |
+| Batas waktu | `curl -m 30 <url>` |
+| Cek IP publik | `curl ifconfig.me` |
 
 ---
 
-# 📖 Sebelumnya
+## 2. Debug cepat
 
-← `README.md` (indeks)
+| Gejala | Artinya |
+|---|---|
+| `HTTP 000` | tidak tersambung sama sekali (DNS, timeout, port tertutup) |
+| `401` / `403` | kunci salah/kosong / ditolak (bisa juga karena User-Agent) |
+| `404` | rute tidak ada di server |
+| `502` | server perantara gagal menghubungi layanan di belakangnya |
+| Detail koneksi dan TLS | `curl -v <url>` |
 
 ---
 
-# 📖 Selanjutnya
+## 3. Jebakan
 
-→ `jq.md`
+- URL berisi `&` atau `?` → bungkus tanda kutip: `curl "https://x?a=1&b=2"`.
+- Nilai dari luar yang mengandung `@` atau `<` di `-F` bisa dibaca sebagai berkas → pakai `--form-string`.
+- Kunci API di baris perintah tersimpan di riwayat shell → baca dari variabel/`.env`.
+
+---
+
+← `intel-gpu-tools.md` · → `jq.md`

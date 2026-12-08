@@ -103,4 +103,4 @@ ffmpeg -i rekaman.m4a -ar 16000 -ac 1 rekaman.wav
 
 ---
 
-← `ollama.md` · → `README.md` (indeks)
+← `deephat.md` · → `README.md` (indeks)

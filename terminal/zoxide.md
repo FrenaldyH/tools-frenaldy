@@ -1,307 +1,38 @@
 # zoxide
 
-> Smart replacement untuk `cd`.
+> `cd` pintar: lompat ke folder yang sering dikunjungi cukup dengan sebagian namanya.
+
+Peringkat folder = frekuensi × seberapa baru dikunjungi, jadi makin akurat seiring waktu.
 
 ---
 
-# 🎯 Tujuan
+## 1. Perintah harian
 
-Berpindah ke direktori yang sering dikunjungi tanpa perlu mengetik path lengkap.
-
-`zoxide` mengingat folder yang pernah dikunjungi dan memberikan skor berdasarkan frekuensi serta waktu terakhir dikunjungi.
-
-Contoh:
-
-Daripada mengetik:
-
-```bash
-cd ~/Projects/Backend/MyAwesomeProject
-```
-
-cukup:
-
-```bash
-z backend
-```
+| Saya ingin... | Perintah |
+|---|---|
+| Lompat ke folder | `z penelitian` |
+| Beberapa kata kunci (lebih spesifik) | `z patih web` |
+| Pilih interaktif bila banyak cocok | `zi patih` (butuh fzf) |
+| Kembali ke folder sebelumnya | `z -` |
+| Lihat database | `zoxide query -l` |
+| Hapus folder dari database | `zoxide remove <path>` |
 
 ---
 
-# 🤔 Kapan saya menggunakannya?
+## 2. Jebakan
 
-Gunakan ketika:
-
-- Lupa lokasi project.
-- Sering berpindah antar project.
-- Path terlalu panjang.
-- Ingin berpindah direktori lebih cepat daripada `cd`.
-
-Contoh:
-
-```
-Backend
-Frontend
-Kuliah
-AI
-Ubuntu
-```
-
-Semuanya bisa dipanggil hanya dengan sebagian nama folder.
+- Folder yang belum pernah dikunjungi tidak dikenal → `cd` sekali dulu.
+- Di skrip pakai `cd path/pasti`; hasil `z` bergantung riwayat dan bisa berubah.
+- Naik satu level tetap `cd ..`.
 
 ---
 
-# ❌ Kapan TIDAK digunakan?
-
-Jangan gunakan ketika:
-
-- Naik satu atau dua level direktori.
-- Masuk ke folder yang belum pernah dikunjungi.
-- Menggunakan script Bash.
-
-Lebih baik gunakan:
+## 3. Di setup saya
 
 ```bash
-cd ..
-```
-
-atau
-
-```bash
-cd path/yang/pasti
+eval "$(zoxide init bash)"    # di ~/.bashrc; perintahnya tetap z / zi
 ```
 
 ---
 
-# ⚙️ Konfigurasi Saya
-
-Inisialisasi
-
-```bash
-eval "$(zoxide init bash)"
-```
-
-Tidak ada alias tambahan.
-
-Perintah utama tetap menggunakan:
-
-```bash
-z
-```
-
----
-
-# ⭐ Level 1 (Wajib)
-
-## Pindah ke folder
-
-```bash
-z backend
-```
-
-Berpindah ke folder yang mengandung kata **backend**.
-
----
-
-## Menggunakan sebagian nama
-
-```bash
-z ubu
-```
-
-Misalnya menuju:
-
-```
-~/Documents/Ubuntu
-```
-
-Tidak perlu mengetik nama lengkap.
-
----
-
-## Gunakan Tab Completion
-
-```bash
-z Doc<TAB>
-```
-
-Jika memungkinkan, Bash akan membantu melakukan auto-complete.
-
----
-
-# 🚀 Level 2 (Sering)
-
-## Menampilkan daftar folder yang diingat
-
-```bash
-zoxide query -l
-```
-
-Melihat database folder yang telah dipelajari oleh `zoxide`.
-
----
-
-## Menghapus database
-
-```bash
-zoxide remove ~/Projects/OldProject
-```
-
-Menghapus satu folder dari database.
-
----
-
-## Menambahkan folder secara manual
-
-Jarang digunakan.
-
-Biasanya database akan terisi otomatis ketika menggunakan `cd`.
-
----
-
-# 💻 Workflow
-
-## Membuka project backend
-
-```bash
-z backend
-```
-
-↓
-
-```bash
-ll
-```
-
-↓
-
-```bash
-bat README.md
-```
-
----
-
-## Berpindah antar project
-
-```bash
-z frontend
-
-z ai
-
-z ubuntu
-```
-
-Tidak perlu mengingat path lengkap.
-
----
-
-## Kembali bekerja
-
-Kemarin terakhir mengerjakan project:
-
-```
-~/Projects/Web/Backend
-```
-
-Hari ini cukup:
-
-```bash
-z backend
-```
-
----
-
-# 🤝 Integrasi
-
-## eza
-
-```bash
-z backend
-ll
-```
-
-Masuk project lalu lihat isinya.
-
----
-
-## bat
-
-```bash
-z backend
-bat README.md
-```
-
-Masuk project lalu baca dokumentasi.
-
----
-
-## fd
-
-```bash
-z backend
-fd config
-```
-
-Cari file setelah masuk project.
-
----
-
-## rg
-
-```bash
-z backend
-rg TODO
-```
-
-Cari TODO dalam project.
-
----
-
-## lazygit
-
-```bash
-z backend
-lazygit
-```
-
-Langsung membuka repository Git.
-
----
-
-# 🧠 Tips
-
-Semakin sering sebuah folder dikunjungi,
-semakin tinggi prioritasnya.
-
-Artinya:
-
-```bash
-z backend
-```
-
-akan semakin akurat seiring waktu.
-
-Hari pertama mungkin belum terasa manfaatnya.
-
-Setelah beberapa minggu,
-`zoxide` menjadi salah satu tool yang paling sering digunakan.
-
----
-
-# 📌 Ringkasan
-
-| Saya ingin... | Gunakan |
-|--------------|---------|
-| Masuk project | `z project` |
-| Melihat database | `zoxide query -l` |
-| Naik satu folder | `cd ..` |
-
----
-
-# 📖 Sebelumnya
-
-← `02-bat.md`
-
----
-
-# 📖 Selanjutnya
-
-→ `04-fzf.md`
+← `bat.md` · → `fzf.md`

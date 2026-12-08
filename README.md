@@ -95,15 +95,19 @@ Bahasa pemrograman & tool pengembangan.
 
 # 🧠 Cara Pakai Folder Ini
 
-Setiap tool punya satu file `.md` dengan format yang sama:
+Setiap tool punya satu file `.md`, ringkas dan langsung ke perintah. Urutan bagian (lewati yang tidak relevan):
 
-- 🎯 Tujuan
-- 🤔 Kapan digunakan / ❌ Kapan tidak
-- 🧠 Mental Model
-- ⭐ Level 1 (Wajib) / 🚀 Level 2 (Sering)
-- 💻 Workflow & 🤝 Integrasi dengan tool lain
-- ⚠️ Kesalahan yang sering terjadi
-- 📌 Ringkasan command
+1. **Judul + satu kalimat**: apa ini. Baris berikutnya: versi/setup saya.
+2. **Peta konsep**: diagram atau tabel kecil, hanya bila ada konsep yang sering bikin bingung.
+3. **Perintah harian**: tabel "Saya ingin... | Perintah".
+4. **Topik khusus**: bagian bernomor seperlunya (mis. Compose, filter, profil).
+5. **Debug cepat**: tabel gejala → penyebab → solusi.
+6. **Jebakan**: satu baris per jebakan.
+7. **Di setup saya**: konfigurasi, alias, dipakai di proyek mana.
+8. **Navigasi**: `← sebelumnya · → selanjutnya`.
+
+Tanpa paragraf motivasi, "Filosofi", "Tips" generik, atau panah workflow. Analogi paling banyak satu kalimat, dan
+hanya bila benar-benar membantu. Contoh acuan: [docker](devops/docker.md), [whisper](ai/whisper.md).
 
 Kategori baru ditambahkan hanya kalau ada tool yang benar-benar dipakai & dipelajari serius — bukan otomatis dari daftar yang terinstall.
 
