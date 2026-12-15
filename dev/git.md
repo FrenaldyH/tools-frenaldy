@@ -82,4 +82,4 @@ Pesan commit bahasa Inggris, bentuk perintah: `jenis: ringkasan` (feat/fix/docs/
 
 ---
 
-← `README.md` (indeks) · → `go.md`
+← `README.md` (indeks) · → `wails.md`

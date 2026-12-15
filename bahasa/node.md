@@ -48,7 +48,7 @@ nvm                pemilih versi Node
 | Proyek | Pakai |
 |---|---|
 | Patih web (`topik2/patih/web`) | React 19 + TypeScript + Tailwind 4 + Vite 8, npm; dev server proxy ke router Go |
-| wails | frontend app desktop ([wails](wails.md)) |
+| wails | frontend app desktop ([wails](../dev/wails.md)) |
 | notion-automation | skrip otomasi JS |
 
 ---

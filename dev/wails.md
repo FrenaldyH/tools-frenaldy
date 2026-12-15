@@ -33,4 +33,4 @@ alias wbuild='wails build -tags webkit2_41'
 
 ---
 
-← `python.md` · → `code.md`
+← `git.md` · → `code.md`

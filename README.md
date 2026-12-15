@@ -80,16 +80,35 @@ Container, virtualisasi, & infrastruktur.
 
 ## [dev/](dev/) 💻
 
-Bahasa pemrograman & tool pengembangan.
+Tool pengembangan.
 
 | Tool | Deskripsi |
 |------|-----------|
 | [git](dev/git.md) | Version control — riwayat kode via commit & branch |
-| [go](dev/go.md) | Bahasa terkompilasi (dasar wails) |
-| [node](dev/node.md) | Runtime JavaScript + ekosistem npm/pnpm |
-| [python](dev/python.md) | Bahasa interpreted + venv (PEP 668) |
 | [wails](dev/wails.md) | CLI app desktop Go + web frontend |
 | [code](dev/code.md) | Editor VS Code — CLI & shortcut inti |
+
+## [bahasa/](bahasa/) 🔤
+
+Bahasa pemrograman & runtime-nya.
+
+| Tool | Deskripsi |
+|------|-----------|
+| [go](bahasa/go.md) | Bahasa terkompilasi (dasar wails) |
+| [node](bahasa/node.md) | Runtime JavaScript + ekosistem npm/pnpm |
+| [python](bahasa/python.md) | Bahasa interpreted + venv (PEP 668) |
+| [swipl](bahasa/swipl.md) | SWI-Prolog via Docker: fakta, aturan, rekursi, tabling (FP RSBP) |
+| [terpasang](bahasa/terpasang.md) | Inventaris semua bahasa di laptop + asal-usulnya |
+
+## [data/](data/) 🗄️
+
+Database: relasional & graf.
+
+| Tool | Deskripsi |
+|------|-----------|
+| [mysql](data/mysql.md) | SQL di container untuk tugas Laravel PBKK |
+| [neo4j](data/neo4j.md) | Database graf + Cypher, container & Desktop (FP RSBP) |
+| [postgresql](data/postgresql.md) | SQL native di port 5432: peer vs sandi, psql, pg_dump |
 
 ---
 

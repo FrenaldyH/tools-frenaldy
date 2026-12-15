@@ -37,8 +37,8 @@ Go 1.26.8. `go install` menaruh binary di `~/go/bin` (sudah di `PATH`), itu seba
 | Proyek | Pakai |
 |---|---|
 | Patih (`topik2/patih`) | router Go + Gin, CLI pustaka standar, build multi-stage di [docker](../devops/docker.md) |
-| wails | backend app desktop ([wails](wails.md)) |
+| wails | backend app desktop ([wails](../dev/wails.md)) |
 
 ---
 
-← `git.md` · → `node.md`
+← `README.md` (indeks) · → `node.md`

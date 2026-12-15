@@ -56,4 +56,4 @@ dijalankan dengan `python3 -I`.
 
 ---
 
-← `node.md` · → `wails.md`
+← `node.md` · → `swipl.md`
