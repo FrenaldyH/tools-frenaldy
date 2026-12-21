@@ -21,7 +21,7 @@ Profil = kontak di buku telepon; sesi = panggilan yang sedang berlangsung. Setel
 
 | Saya ingin... | Perintah |
 |---|---|
-| Import profil (sekali) | `openvpn3 config-import --config ~/Downloads/myitsvpn-*.ovpn --name myits --persistent` |
+| Import profil (sekali) | `openvpn3 config-import --config ~/Documents/VPN/myitsvpn-*.ovpn --name myits --persistent` |
 | Connect (minta username + password) | `openvpn3 session-start --config myits` |
 | Connect lalu bebaskan terminal | `... session-start --config myits --background` |
 | Batas waktu connect | `... session-start --config myits --timeout 30` |
@@ -51,6 +51,7 @@ Baca baris terakhir sebelum `Stopping VPN client` di journald; alasannya hampir 
 |---|---|---|
 | `Connected` lalu `Compression Error: server pushed compression settings that are not allowed` | myITS mendorong kompresi; OpenVPN3 menolak secara default (risiko serangan VORACLE) | `openvpn3 config-manage --config myits --allow-compression asym` (`asym` = terima terkompresi, tidak mengirim; bila masih gagal: `yes`) |
 | `apt` menolak: `dpkg was interrupted` setelah instal | `openvpn-dco-dkms` (rekomendasi) memunculkan dialog MOK Secure Boot lalu terputus | `sudo dpkg --remove openvpn-dco-dkms`; cegah dengan `--no-install-recommends` |
+| `A session with this configuration profile is already running` | ada sesi lama, mis. `session-start` dihentikan saat menunggu password; sesinya tetap hidup di Session Manager | cek `sessions-list`, lalu `openvpn3 session-manage --config myits --disconnect` |
 | `sessions-list` kosong setelah reboot | sesi memang hilang, profil masih ada | `configs-list`, lalu `session-start` lagi |
 | `Client connected` tapi host internal timeout | rute atau DNS | `ip route \| grep tun` |
 | Gagal connect | password salah, atau port 40001–40005 diblokir jaringan | cek journald |
@@ -65,6 +66,7 @@ Baca baris terakhir sebelum `Stopping VPN client` di journald; alasannya hampir 
 - `config-acl --seal` membuat profil read-only **permanen**.
 - Jangan jalankan bersamaan dengan VPN lab HTB (openvpn v2): rute bentrok. Putus satu dulu.
 - Berkas `.ovpn` myITS memuat `UV_TOKEN` pribadi dan sertifikat → jangan di-commit atau dibagikan.
+  Simpan di `~/Documents/VPN/` (folder `700`, berkas `600`), bukan di `~/Downloads`.
 
 ---
 
@@ -72,7 +74,7 @@ Baca baris terakhir sebelum `Stopping VPN client` di journald; alasannya hampir 
 
 | Item | Nilai |
 |---|---|
-| Profil | `myits` (persistent), dari `~/Downloads/myitsvpn-<nrp>@student.its.ac.id.ovpn` |
+| Profil | `myits` (persistent), dari `~/Documents/VPN/myitsvpn-<nrp>@student.its.ac.id.ovpn` |
 | Server | `d-vpn.its.ac.id`, TCP, port 40001–40005 bergantian |
 | Login | `<nrp>@student.its.ac.id` + password myITS |
 | Override | `allow-compression: asym` (stabil ±1 jam 40 menit pada uji pertama) |

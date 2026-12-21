@@ -90,4 +90,4 @@ GUI: Edit → Preferences → System → Cycles Render Devices.
 
 ---
 
-← `protege.md` · → `README.md` (indeks)
+← `protege.md` · → `flatpak.md`
