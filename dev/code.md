@@ -46,4 +46,4 @@ VS Code 1.149.0, di `/usr/bin/code`.
 
 ---
 
-← `wails.md` · → `README.md` (indeks)
+← `wails.md` · → `uninstall-apps.md`

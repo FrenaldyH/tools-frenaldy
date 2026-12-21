@@ -88,6 +88,7 @@ Tool pengembangan.
 | [git](dev/git.md) | Version control — riwayat kode via commit & branch |
 | [wails](dev/wails.md) | CLI app desktop Go + web frontend |
 | [code](dev/code.md) | Editor VS Code — CLI & shortcut inti |
+| [uninstall-apps](dev/uninstall-apps.md) | Mencopot aplikasi sampai bersih: apt, snap, flatpak, manual + inventaris terpasang |
 
 ## [bahasa/](bahasa/) 🔤
 
