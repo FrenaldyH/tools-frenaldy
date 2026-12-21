@@ -2,7 +2,7 @@
 
 > Aplikasi desktop Notion (catatan, dokumen, proyek, database) — klien Electron dari repo resmi Notion.
 
-Terpasang sebagai [flatpak](flatpak.md) mode user: `com.notion.app.desktop.notion`, branch `stable`, ±388 MB,
+Terpasang sebagai [flatpak](../package-manager/flatpak.md) mode user: `com.notion.app.desktop.notion`, branch `stable`, ±388 MB,
 remote `notion-origin` (`app.linux-packages.notion.com`). Bukan dari Flathub dan bukan apt.
 
 ---
@@ -47,4 +47,4 @@ Flatpak mode user · app ID `com.notion.app.desktop.notion` · pembuka bawaan `t
 
 ---
 
-← `flatpak.md` · → `README.md` (indeks)
+← `staruml.md` · → `README.md` (indeks)

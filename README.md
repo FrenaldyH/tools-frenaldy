@@ -21,7 +21,7 @@ Tools seputar shell & terminal experience.
 | [lazygit](terminal/lazygit.md) | Git TUI |
 | [starship](terminal/starship.md) | Prompt shell |
 | [bash](terminal/bash.md) | Shell utama |
-| [wezterm](terminal/wizterm.md) | Terminal emulator |
+| [wezterm](terminal/wezterm.md) | Terminal emulator |
 | [fastfetch](terminal/fastfetch.md) | Info sistem di terminal |
 | [btop](terminal/btop.md) | Resource monitor interaktif |
 | [intel-gpu-tools](terminal/intel-gpu-tools.md) | Monitor iGPU Intel |
@@ -57,8 +57,19 @@ Aplikasi GUI & desktop environment.
 | [prime-gpu](desktop/prime-gpu.md) | Hybrid graphics: Intel ↔ RTX 4050 |
 | [workspace-switching](desktop/workspace-switching.md) | Alt+Tab & dock: isolasi per workspace atau gabung |
 | [protege](desktop/protege.md) | Editor ontologi OWL + reasoner & SPARQL (kuliah RSBP) |
-| [flatpak](desktop/flatpak.md) | Pasang app desktop ber-sandbox (mode user, remote Flathub) |
+| [jaamsim](desktop/jaamsim.md) | Simulator kejadian diskrit (.jar, dijalankan dengan Java) untuk matkul Pemodelan & Simulasi |
+| [staruml](desktop/staruml.md) | Pemodelan UML berbasis GUI, dari .deb lepas |
 | [notion](desktop/notion.md) | Aplikasi catatan/dokumen Notion, terpasang via flatpak |
+
+## [package-manager/](package-manager/) 📦
+
+Pemasang & pencopot aplikasi: apt, snap, flatpak.
+
+| Tool | Deskripsi |
+|------|-----------|
+| [apt](package-manager/apt.md) | Paket `.deb` Ubuntu: pasang, `purge`, repo pihak ketiga & kuncinya |
+| [snap](package-manager/snap.md) | Aplikasi snap ber-sandbox: channel, snapshot, `--purge` |
+| [flatpak](package-manager/flatpak.md) | Aplikasi flatpak ber-sandbox (mode user, remote Flathub) |
 
 ## [ai/](ai/) 🤖
 
@@ -88,7 +99,8 @@ Tool pengembangan.
 | [git](dev/git.md) | Version control — riwayat kode via commit & branch |
 | [wails](dev/wails.md) | CLI app desktop Go + web frontend |
 | [code](dev/code.md) | Editor VS Code — CLI & shortcut inti |
-| [uninstall-apps](dev/uninstall-apps.md) | Mencopot aplikasi sampai bersih: apt, snap, flatpak, manual + inventaris terpasang |
+| [gh](dev/gh.md) | GitHub CLI: PR, CI, repo dari terminal |
+| [postman](dev/postman.md) | Klien API berbasis GUI (snap) |
 
 ## [bahasa/](bahasa/) 🔤
 
@@ -111,6 +123,7 @@ Database: relasional & graf.
 | [mysql](data/mysql.md) | SQL di container untuk tugas Laravel PBKK |
 | [neo4j](data/neo4j.md) | Database graf + Cypher, container & Desktop (FP RSBP) |
 | [postgresql](data/postgresql.md) | SQL native di port 5432: peer vs sandi, psql, pg_dump |
+| [pgadmin](data/pgadmin.md) | GUI untuk PostgreSQL (pgAdmin 4 Desktop) |
 
 ---
 

@@ -39,4 +39,4 @@ Butuh pemantauan terus-menerus → [btop](btop.md); fastfetch hanya potret sekal
 
 ---
 
-← `wizterm.md` · → `btop.md`
+← `wezterm.md` · → `btop.md`

@@ -48,4 +48,4 @@ Lalu `reload`.
 
 ---
 
-← `starship.md` · → `wizterm.md`
+← `starship.md` · → `wezterm.md`

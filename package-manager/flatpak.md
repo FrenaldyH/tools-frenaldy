@@ -72,15 +72,15 @@ pada izin sebuah app berarti sandbox-nya longgar.
 - Perintah tanpa `--user` pada app mode user bisa meminta sudo atau mencari di tempat yang salah.
 - Ukuran total (±2,4 GB di sini) sebagian besar runtime dan driver GL, bukan app-nya.
 - App Flatpak terpasang tidak muncul di `apt list`/`dpkg -l`; kelola hanya lewat `flatpak`.
-- `.desktop`-nya bisa mendaftarkan diri sebagai pembuka tipe file (lihat [notion](notion.md): jadi pembuka `.md`).
+- `.desktop`-nya bisa mendaftarkan diri sebagai pembuka tipe file (lihat [notion](../desktop/notion.md): jadi pembuka `.md`).
 
 ---
 
 ## 6. Di setup saya
 
 Mode user · remote `flathub` + `notion-origin` (no-enumerate) · runtime 25.08 + Mesa + NVIDIA 595.112.07
-+ VAAPI Intel/NVIDIA + codecs-extra + tema Yaru-sage-dark · app terpasang: [notion](notion.md).
++ VAAPI Intel/NVIDIA + codecs-extra + tema Yaru-sage-dark · app terpasang: [notion](../desktop/notion.md).
 
 ---
 
-← `protege.md` · → `notion.md`
+← `snap.md` · → `README.md` (indeks)

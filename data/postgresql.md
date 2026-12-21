@@ -78,4 +78,4 @@ Untuk tugas Laravel PBKK dipakai [mysql](mysql.md), bukan ini.
 
 ---
 
-← `neo4j.md` · → `README.md` (indeks)
+← `neo4j.md` · → `pgadmin.md`
