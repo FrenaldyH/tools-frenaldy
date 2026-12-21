@@ -57,7 +57,6 @@ Aplikasi GUI & desktop environment.
 | [prime-gpu](desktop/prime-gpu.md) | Hybrid graphics: Intel ↔ RTX 4050 |
 | [workspace-switching](desktop/workspace-switching.md) | Alt+Tab & dock: isolasi per workspace atau gabung |
 | [protege](desktop/protege.md) | Editor ontologi OWL + reasoner & SPARQL (kuliah RSBP) |
-| [blender](desktop/blender.md) | Modeling 3D, animasi & render (Eevee/Cycles), jalan dari tarball |
 | [flatpak](desktop/flatpak.md) | Pasang app desktop ber-sandbox (mode user, remote Flathub) |
 | [notion](desktop/notion.md) | Aplikasi catatan/dokumen Notion, terpasang via flatpak |
 

@@ -83,4 +83,4 @@ Mode user · remote `flathub` + `notion-origin` (no-enumerate) · runtime 25.08 
 
 ---
 
-← `blender.md` · → `notion.md`
+← `protege.md` · → `notion.md`
