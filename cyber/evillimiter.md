@@ -66,4 +66,4 @@ venv tidak portabel (shebang berisi path absolut): jangan `mv`, hapus lalu bangu
 
 ---
 
-← `openvpn3.md` · → `speedtest.md`
+← `tailscale.md` · → `speedtest.md`

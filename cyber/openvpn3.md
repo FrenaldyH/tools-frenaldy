@@ -98,4 +98,4 @@ hapus `/etc/apt/sources.list.d/openvpn3.list` dan `/etc/apt/keyrings/openvpn.asc
 
 ---
 
-← `openvpn.md` · → `evillimiter.md`
+← `openvpn.md` · → `tailscale.md`

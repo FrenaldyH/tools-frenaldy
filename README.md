@@ -42,6 +42,7 @@ Tools jaringan & security dasar.
 | [netstat](cyber/netstat.md) | Port & koneksi lokal (net-tools) |
 | [openvpn](cyber/openvpn.md) | Tunnel VPN terenkripsi (akses lab HTB/remote LAN) |
 | [openvpn3](cyber/openvpn3.md) | Klien VPN generasi 3 (CLI, profil + sesi terpisah) untuk myITS VPN |
+| [tailscale](cyber/tailscale.md) | VPN mesh (WireGuard): akses SSH ke server dari mana saja tanpa buka port; cara mematikannya |
 | [evillimiter](cyber/evillimiter.md) | Batasi/blokir bandwidth device di LAN via ARP (uji berizin) |
 | [speedtest](cyber/speedtest.md) | Ukur kecepatan internet (download/upload/ping) |
 
