@@ -15,6 +15,7 @@ Bukan ekstensi; diatur lewat gsettings atau Settings → Multitasking → Applic
 | Alt+Tab semua workspace (default GNOME) | `gsettings set org.gnome.shell.window-switcher current-workspace-only false` |
 | Dock juga per workspace | `gsettings set org.gnome.shell.extensions.dash-to-dock isolate-workspaces true` |
 | Pindah workspace | `Super+Page Up/Down` atau `Ctrl+Alt+←/→` |
+| Semua shortcut jendela/workspace/tiling | lihat [shortcut](shortcut.md) |
 
 ---
 
@@ -37,4 +38,4 @@ Ekstensi tiling-assistant juga bekerja per workspace, jadi setiap workspace tera
 
 ---
 
-← `prime-gpu.md` · → `protege.md`
+← `prime-gpu.md` · → `shortcut.md`
