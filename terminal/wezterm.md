@@ -18,7 +18,7 @@ Konfigurasi: `~/.config/wezterm/wezterm.lua` (Lua). Muat ulang: `Ctrl+Shift+R`.
 | Cari aksi yang lupa tombolnya | `Ctrl+Shift+P` |
 | Keluar dari mode apa pun | `Escape` |
 | Muat ulang konfigurasi | `Ctrl+Shift+R` |
-| Tab baru langsung ke server DPTSI | `Ctrl+Shift+S` (tab berikutnya dari tab itu: `+` atau `Ctrl+Shift+T`) |
+| Buka tab ke remote mana pun | `Ctrl+Shift+S`, ketik nama host, Enter (tab berikutnya ke remote yang sama: `+` atau `Ctrl+Shift+T`) |
 
 ---
 
@@ -28,7 +28,8 @@ Konfigurasi: `~/.config/wezterm/wezterm.lua` (Lua). Muat ulang: `Ctrl+Shift+R`.
 config.font = wezterm.font("JetBrainsMono Nerd Font")
 config.window_background_opacity = 0.95   -- latar transparan...
 config.text_background_opacity = 1.0      -- ...teks tetap solid; keduanya berpasangan
-config.front_end = "WebGpu"               -- bila artefak/gagal render: "OpenGL"
+config.front_end = "OpenGL"               -- jangan "WebGpu" di versi 20240203, lihat Jebakan
+config.animation_fps = 1                  -- kursor berkedip tanpa efek pudar; 120 = terus menggambar ulang
 config.copy_on_select = false             -- sorot teks tidak menimpa clipboard
 config.hyperlink_rules = wezterm.default_hyperlink_rules()
 ```
@@ -39,6 +40,7 @@ config.hyperlink_rules = wezterm.default_hyperlink_rules()
 
 - Mengatur prompt atau alias di sini → salah tempat; itu urusan starship dan `.bashrc`.
 - Font tanpa Nerd Font → ikon eza/starship tampil sebagai kotak.
+- `front_end = "WebGpu"` + Wayland: panic `BadDisplay` (`wgpu-hal ... egl.rs`) saat WezTerm keluar, dan CPU diam ±21% (OpenGL 2–4%). Cek: `journalctl --user -g "panicked at"`.
 - Tab yang menjalankan `ssh` biasa tetap tab **lokal**: `+` membuka shell lokal. Hanya tab di dalam SSH domain yang diwariskan `+` (bawaan `+` dan `Ctrl+Shift+T` = `SpawnTab(CurrentPaneDomain)`).
 
 ---
@@ -50,13 +52,13 @@ config.hyperlink_rules = wezterm.default_hyperlink_rules()
 | Font | JetBrainsMono Nerd Font, ukuran 10 |
 | Tema | `Kanagawa (Gogh)` (alternatif dikomentari di berkas: Tokyo Night, Catppuccin, Nord, Gruvbox, Monokai Pro) |
 | Opacity latar / teks | 0.95 / 1.0 |
-| Render | WebGpu, `max_fps` 120 |
+| Render | OpenGL (dari WebGpu, 23 Des 2026), `max_fps` 120, `animation_fps` 1 |
 | Kursor | BlinkingBar, 700 ms |
 | Scrollback | 10000 baris |
 | Dekorasi | `TITLE \| RESIZE`, padding 16/12, tab bar aktif |
 | Border | `window_frame.border_*` 2px, `#7E9CD8` (Kanagawa crystalBlue) |
-| SSH domain (23 Des 2026) | `server` → alias `dptsi-<akun>-ts` dari `~/.ssh/config`, `multiplexing = "None"` (tanpa wezterm di server); tombol `Ctrl+Shift+S`. Belum diuji dengan login sungguhan |
-| Versi / sesi | 20240203, Wayland (GNOME), `front_end` WebGpu, GPU mode `on-demand` |
+| SSH domain (23 Des 2026) | otomatis dari semua `Host` di `~/.ssh/config` lewat `default_ssh_domains()`, tanpa `SSHMUX:*` dan `.host`. Belum diuji dengan login sungguhan |
+| Versi / sesi | 20240203, Wayland (GNOME), GPU mode `on-demand` |
 
 ---
 
