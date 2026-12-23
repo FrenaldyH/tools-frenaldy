@@ -50,7 +50,9 @@ end
 | Tebal tepi | `4px` di fungsi `border` |
 | Cara warna dibagikan ke jendela | event `window-config-reloaded` |
 
-Cek konfigurasi tanpa membuka jendela: `wezterm show-keys >/dev/null` (diam = tidak ada error).
+Cek konfigurasi tanpa membuka jendela: `wezterm ls-fonts 2>&1 | grep ERROR` (diam = sintaks benar).
+`wezterm show-keys` **tidak** melaporkan error: ia diam-diam memakai konfigurasi bawaan. Nama opsi yang salah ketik hanya
+ketahuan bila berkas memakai `wezterm.config_builder()`, bukan `{}`.
 
 ---
 
