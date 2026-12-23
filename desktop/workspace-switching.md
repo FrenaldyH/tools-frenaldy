@@ -15,6 +15,9 @@ Bukan ekstensi; diatur lewat gsettings atau Settings → Multitasking → Applic
 | Alt+Tab semua workspace (default GNOME) | `gsettings set org.gnome.shell.window-switcher current-workspace-only false` |
 | Dock juga per workspace | `gsettings set org.gnome.shell.extensions.dash-to-dock isolate-workspaces true` |
 | Pindah workspace | `Super+Page Up/Down` atau `Ctrl+Alt+←/→` |
+| Lompat ke workspace 1–4 / bawa jendela | `Super+F1…F4` / `Super+Shift+F1…F4` |
+| Jumlah workspace tetap | `gsettings set org.gnome.mutter dynamic-workspaces false` dan `gsettings set org.gnome.desktop.wm.preferences num-workspaces 4` |
+| Kembali ke workspace dinamis | `gsettings reset org.gnome.mutter dynamic-workspaces` |
 | Semua shortcut jendela/workspace/tiling | lihat [shortcut](shortcut.md) |
 
 ---
@@ -30,6 +33,7 @@ Bukan ekstensi; diatur lewat gsettings atau Settings → Multitasking → Applic
 
 | Schema | Kunci | Nilai |
 |---|---|---|
+| `org.gnome.mutter` | `dynamic-workspaces` | `false` (4 tetap: 1 coding, 2 remote, 3 browser dan catatan, 4 bebas) |
 | `org.gnome.shell.window-switcher` | `current-workspace-only` | `true` |
 | `org.gnome.shell.app-switcher` (usang) | `current-workspace-only` | `false` |
 | `org.gnome.shell.extensions.dash-to-dock` | `isolate-workspaces` | `false` (dock masih gabungan) |

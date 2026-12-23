@@ -18,6 +18,8 @@ Konfigurasi: `~/.config/wezterm/wezterm.lua` (Lua). Muat ulang: `Ctrl+Shift+R`.
 | Cari aksi yang lupa tombolnya | `Ctrl+Shift+P` |
 | Keluar dari mode apa pun | `Escape` |
 | Muat ulang konfigurasi | `Ctrl+Shift+R` |
+| Bagi panel ke samping / ke bawah | `Ctrl+Shift+Alt+5` / `Ctrl+Shift+Alt+'` |
+| Pindah panel / perbesar panel sementara | `Ctrl+Shift+←/→/↑/↓` / `Ctrl+Shift+Z` |
 | Buka tab ke remote mana pun | `Ctrl+Shift+S`, ketik nama host, Enter (tab berikutnya ke remote yang sama: `+` atau `Ctrl+Shift+T`) |
 
 ---

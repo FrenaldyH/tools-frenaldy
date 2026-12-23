@@ -9,8 +9,7 @@ Shortcut terminal, editor, dan shell **tidak disalin ke sini**; lihat bagian 8.
 
 ## 1. Cara membaca daftar
 
-- **Asal** `bawaan` = nilainya sama dengan bawaan skema GNOME/ekstensi. Semua shortcut GNOME di bawah **bawaan**: kunci `wm.keybindings`,
-  `shell.keybindings`, dan `media-keys` semuanya 0 yang berbeda dari bawaan skema.
+- **Asal** `bawaan` = nilainya sama dengan bawaan skema GNOME/ekstensi. Yang saya ubah sendiri ditandai **diubah**; daftarnya di bagian 11.
 - `Super` = tombol Windows. `KP_n` = angka di keypad. Satu aksi bisa punya lebih dari satu tombol.
 - Menekan `Super` saja membuka Activities (kunci `overlay-key = 'Super'`).
 
@@ -31,6 +30,8 @@ Shortcut terminal, editor, dan shell **tidak disalin ke sini**; lihat bagian 8.
 | Pindahkan / ubah ukuran dengan keyboard | `Alt+F7` / `Alt+F8` | bawaan |
 | Tampilkan desktop | `Super+D`, `Ctrl+Alt+D`, `Ctrl+Super+D` | bawaan |
 | Jalankan perintah | `Alt+F2` | bawaan |
+| Lompat ke workspace 1–4 | `Super+F1` … `Super+F4` | diubah |
+| Bawa jendela ke workspace 1–4 | `Super+Shift+F1` … `Super+Shift+F4` | diubah |
 | Pindah workspace kiri / kanan | `Super+PageUp` / `Super+PageDown`, `Super+Alt+←/→`, `Ctrl+Alt+←/→` | bawaan |
 | Pindah workspace atas / bawah | `Ctrl+Alt+↑` / `Ctrl+Alt+↓` | bawaan |
 | Ke workspace pertama / terakhir | `Super+Home` / `Super+End` | bawaan |
@@ -95,7 +96,7 @@ Nomor menunjukkan **urutan ikon di dock**, jadi berubah kalau susunan ikon diuba
 | Saya ingin... | Tombol | Asal |
 |---|---|---|
 | Ganti bahasa/susunan input | `Super+Space` / `Shift+Super+Space` | bawaan |
-| Bantuan | `Super+F1` | bawaan |
+| Bantuan | tidak ada (bawaannya `Super+F1`, dipakai untuk workspace 1) | diubah |
 | Pembesar layar (magnifier) | `Alt+Super+8`; perbesar `Alt+Super+=`; perkecil `Alt+Super+-` | bawaan |
 | Pembaca layar | `Alt+Super+S` | bawaan |
 
@@ -153,8 +154,9 @@ Catatan lain:
 
 ## 11. Di setup saya
 
-Semua shortcut GNOME bawaan; **tidak ada shortcut yang saya ubah sendiri** (0 dari 3 skema, dibandingkan dengan skema bawaan GNOME).
-Satu-satunya perbedaan dari bawaan di sekitar shortcut berasal dari ekstensi Tiling Assistant (membuat `toggle-tiled-left/right` dan tiling tepi layar
+Shortcut GNOME yang saya ubah (23 Des 2026): `switch-to-workspace-1…4` dan `move-to-workspace-1…4` (`Super[+Shift]+F1…F4`), serta `help` yang dikosongkan.
+Workspace tetap 4 buah, lihat [workspace-switching](workspace-switching.md).
+Perbedaan lain dari bawaan berasal dari ekstensi Tiling Assistant (membuat `toggle-tiled-left/right` dan tiling tepi layar
 dikosongkan) dan `Super+G` dari [grid-overview](grid-overview.md) (23 Des 2026), plus opsi `maximize-with-gap` dan `tiling-popup-all-workspace` yang bernilai `true` (siapa yang mengaturnya belum saya cek).
 Dock di sisi kiri dan tetap (`dock-fixed`). Shortcut global aplikasi: Notion dan Zoom (bagian 7).
 `Alt+Tab` hanya menampilkan jendela di workspace aktif: itu juga **nilai bawaan skema** di sistem ini (`current-workspace-only = true`, `dconf` kosong), bukan
