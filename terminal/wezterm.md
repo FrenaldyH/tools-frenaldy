@@ -18,6 +18,7 @@ Konfigurasi: `~/.config/wezterm/wezterm.lua` (Lua). Muat ulang: `Ctrl+Shift+R`.
 | Cari aksi yang lupa tombolnya | `Ctrl+Shift+P` |
 | Keluar dari mode apa pun | `Escape` |
 | Muat ulang konfigurasi | `Ctrl+Shift+R` |
+| Tab baru langsung ke server DPTSI | `Ctrl+Shift+S` (tab berikutnya dari tab itu: `+` atau `Ctrl+Shift+T`) |
 
 ---
 
@@ -38,6 +39,7 @@ config.hyperlink_rules = wezterm.default_hyperlink_rules()
 
 - Mengatur prompt atau alias di sini → salah tempat; itu urusan starship dan `.bashrc`.
 - Font tanpa Nerd Font → ikon eza/starship tampil sebagai kotak.
+- Tab yang menjalankan `ssh` biasa tetap tab **lokal**: `+` membuka shell lokal. Hanya tab di dalam SSH domain yang diwariskan `+` (bawaan `+` dan `Ctrl+Shift+T` = `SpawnTab(CurrentPaneDomain)`).
 
 ---
 
@@ -53,6 +55,8 @@ config.hyperlink_rules = wezterm.default_hyperlink_rules()
 | Scrollback | 10000 baris |
 | Dekorasi | `TITLE \| RESIZE`, padding 16/12, tab bar aktif |
 | Border | `window_frame.border_*` 2px, `#7E9CD8` (Kanagawa crystalBlue) |
+| SSH domain (23 Des 2026) | `server` → alias `dptsi-<akun>-ts` dari `~/.ssh/config`, `multiplexing = "None"` (tanpa wezterm di server); tombol `Ctrl+Shift+S`. Belum diuji dengan login sungguhan |
+| Versi / sesi | 20240203, Wayland (GNOME), `front_end` WebGpu, GPU mode `on-demand` |
 
 ---
 
