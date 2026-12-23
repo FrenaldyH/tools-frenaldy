@@ -2,7 +2,7 @@
 
 > Daftar shortcut keyboard yang aktif di laptop ini, pada tingkat sistem (GNOME): jendela, workspace, tiling, aplikasi di dock, layar, dan shortcut global aplikasi.
 
-GNOME Shell 50.1, sesi **Wayland**, Ubuntu Tiling Assistant (versi 54) aktif. Dicek 22 Des 2026.
+GNOME Shell 50.1, sesi **Wayland**, Ubuntu Tiling Assistant (versi 54) aktif. Dicek 23 Des 2026.
 Shortcut terminal, editor, dan shell **tidak disalin ke sini**; lihat bagian 8.
 
 ---
@@ -111,8 +111,7 @@ Nomor menunjukkan **urutan ikon di dock**, jadi berubah kalau susunan ikon diuba
 
 Catatan lain:
 
-- `Ctrl+Alt+T` memanggil `xdg-terminal-exec`. Terminal default sistem menurut `update-alternatives` adalah **Ptyxis**, tetapi tidak ada berkas
-  `xdg-terminals.list`, jadi **terminal mana yang sebenarnya terbuka belum saya coba**.
+- `Ctrl+Alt+T` memanggil `xdg-terminal-exec`, yang membuka **WezTerm** (`~/.config/ubuntu-xdg-terminals.list`; cek: `xdg-terminal-exec --print-id`).
 - **Kemungkinan bentrok:** GNOME memakai `Ctrl+Alt+↑/↓` untuk pindah workspace, sedangkan [code](../dev/code.md) mencatat tombol yang sama
   untuk menambah kursor di VS Code. Di Wayland, GNOME biasanya menangkap tombol itu lebih dulu; belum saya uji.
 
@@ -122,7 +121,7 @@ Catatan lain:
 
 | Alat | Catatan |
 |---|---|
-| WezTerm (terminal) | [wezterm](../terminal/wezterm.md): bawaan WezTerm, ditambah `Ctrl+Shift+S` untuk memilih remote |
+| WezTerm (terminal) | [wezterm](../terminal/wezterm.md): bawaan WezTerm, ditambah `Ctrl+Shift+S` untuk memilih remote. `Ctrl+Shift+Alt+panah` (ukuran panel) kalah oleh GNOME |
 | VS Code | [code](../dev/code.md): tidak ada `keybindings.json`, jadi semuanya bawaan |
 | Shell: riwayat, file, folder | [fzf](../terminal/fzf.md) (`Ctrl+R`, `Ctrl+T`, `Alt+C`), [bash](../terminal/bash.md) |
 | `Alt+Tab` per workspace | [workspace-switching](workspace-switching.md) |

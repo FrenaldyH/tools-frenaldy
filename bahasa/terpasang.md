@@ -43,7 +43,7 @@ Tidak ada: Rust (`rustc`), Clang, Lua, .NET (`dotnet`), klien `sqlite3`.
 - Menghapus paket "dependensi" (Ruby, Tcl, Perl) ikut menghapus paket yang membutuhkannya. Lihat `apt-cache rdepends --installed` dulu.
 - `java` ada, `javac` tidak: kompilasi Java butuh `openjdk-<versi>-jdk`.
 - Python 3.10 dan 3.14 hidup berdampingan; `python3` = 3.14. Buat venv dengan versi eksplisit: `python3.10 -m venv .venv`.
-- Node dari nvm hanya ada di shell yang memuat `~/.nvm/nvm.sh`; skrip `systemd`/cron tidak melihatnya.
+- Node dari nvm hanya ada di shell interaktif (`PATH`-nya dipasang di `.bashrc`, lihat [bash](../terminal/bash.md)); skrip `systemd`/cron tidak melihatnya.
 
 ---
 

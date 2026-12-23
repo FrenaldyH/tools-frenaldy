@@ -1,6 +1,6 @@
 # workspace-switching
 
-> Pengaturan bawaan GNOME Shell: apakah Alt+Tab (dan dock) menampilkan window dari semua workspace atau hanya workspace aktif.
+> Pengaturan bawaan GNOME Shell: jumlah workspace, tombol lompatnya, dan apakah Alt+Tab (dan dock) menampilkan jendela dari semua workspace atau hanya yang aktif.
 
 Bukan ekstensi; diatur lewat gsettings atau Settings → Multitasking → Application Switching.
 
@@ -25,6 +25,7 @@ Bukan ekstensi; diatur lewat gsettings atau Settings → Multitasking → Applic
 ## 2. Jebakan
 
 - `org.gnome.shell.app-switcher` punya kunci bernama sama tetapi sudah usang: mengubahnya tidak berefek dan tidak memunculkan error.
+- Workspace tetap: nomor tidak bergeser walau ada yang kosong, tetapi tidak bertambah sendiri bila penuh.
 - Alt+Tab dan dock diatur terpisah; mengubah `window-switcher` tidak mengisolasi ikon dock.
 
 ---

@@ -36,6 +36,7 @@ nvm                pemilih versi Node
 
 ## 3. Jebakan
 
+- `nvm use` hanya berlaku di terminal itu; terminal baru kembali ke versi terbaru yang terpasang ([bash](../terminal/bash.md)).
 - `node_modules/` ter-commit → besar dan bisa dibangun ulang; masukkan `.gitignore`.
 - Mencampur npm dan pnpm di satu proyek → lockfile bentrok; pilih satu.
 - `npm install -g` untuk dependensi proyek → default lokal; global hanya untuk CLI lintas-proyek.

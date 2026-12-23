@@ -32,9 +32,25 @@ config.window_background_opacity = 0.95   -- latar transparan...
 config.text_background_opacity = 1.0      -- ...teks tetap solid; keduanya berpasangan
 config.front_end = "OpenGL"               -- jangan "WebGpu" di versi 20240203, lihat Jebakan
 config.animation_fps = 1                  -- kursor berkedip tanpa efek pudar; 120 = terus menggambar ulang
-config.copy_on_select = false             -- sorot teks tidak menimpa clipboard
+config.window_close_confirmation = "AlwaysPrompt"  -- shell yang diam tetap langsung tertutup
 config.hyperlink_rules = wezterm.default_hyperlink_rules()
+
+-- Semua Host di ~/.ssh/config menjadi domain; host baru ikut sendiri
+config.ssh_domains = {}
+for _, domain in ipairs(wezterm.default_ssh_domains()) do
+    if domain.multiplexing == "None" and not domain.name:find(".host", 1, true) then
+        table.insert(config.ssh_domains, domain)
+    end
+end
 ```
+
+| Saya ingin mengubah... | Di `wezterm.lua` |
+|---|---|
+| Warna tepi atau urutannya | daftar `border_colors` |
+| Tebal tepi | `4px` di fungsi `border` |
+| Cara warna dibagikan ke jendela | event `window-config-reloaded` |
+
+Cek konfigurasi tanpa membuka jendela: `wezterm show-keys >/dev/null` (diam = tidak ada error).
 
 ---
 
@@ -44,10 +60,12 @@ config.hyperlink_rules = wezterm.default_hyperlink_rules()
 - Font tanpa Nerd Font → ikon eza/starship tampil sebagai kotak.
 - `front_end = "WebGpu"` + Wayland: panic `BadDisplay` (`wgpu-hal ... egl.rs`) saat WezTerm keluar, dan CPU diam ±21% (OpenGL 2–4%). Cek: `journalctl --user -g "panicked at"`.
 - Tab yang menjalankan `ssh` biasa tetap tab **lokal**: `+` membuka shell lokal. Hanya tab di dalam SSH domain yang diwariskan `+` (bawaan `+` dan `Ctrl+Shift+T` = `SpawnTab(CurrentPaneDomain)`).
+- Ubah ukuran panel (`Ctrl+Shift+Alt+panah`) bentrok dengan GNOME, yang memakainya untuk memindah jendela antar workspace. Seret garis batas panel dengan mouse.
+- `front_end` baru berlaku setelah semua jendela WezTerm ditutup; `Ctrl+Shift+R` tidak cukup.
 
 ---
 
-## 4. Di setup saya (dicek 7 Des 2026)
+## 4. Di setup saya (dicek 23 Des 2026)
 
 | Pengaturan | Nilai |
 |---|---|
