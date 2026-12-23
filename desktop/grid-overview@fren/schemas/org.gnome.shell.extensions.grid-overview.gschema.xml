@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.grid-overview" path="/org/gnome/shell/extensions/grid-overview/">
+    <key name="tile-grid" type="as">
+      <default>['&lt;Super&gt;g']</default>
+      <summary>Tile the windows of the current workspace in an even grid</summary>
+    </key>
+  </schema>
+</schemalist>

@@ -56,7 +56,8 @@ config.hyperlink_rules = wezterm.default_hyperlink_rules()
 | Kursor | BlinkingBar, 700 ms |
 | Scrollback | 10000 baris |
 | Dekorasi | `TITLE \| RESIZE`, padding 16/12, tab bar aktif |
-| Border | `window_frame.border_*` 2px, `#7E9CD8` (Kanagawa crystalBlue) |
+| Border | 4px, warna berbeda per jendela (8 warna Kanagawa, unik di semua workspace selama ≤ 8 jendela) |
+| Tutup jendela | `AlwaysPrompt`: hanya bertanya bila masih ada program berjalan (`ssh`, `nano`) |
 | SSH domain (23 Des 2026) | otomatis dari semua `Host` di `~/.ssh/config` lewat `default_ssh_domains()`, tanpa `SSHMUX:*` dan `.host`. Belum diuji dengan login sungguhan |
 | Versi / sesi | 20240203, Wayland (GNOME), GPU mode `on-demand` |
 

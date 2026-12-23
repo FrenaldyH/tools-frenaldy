@@ -58,6 +58,7 @@ Aplikasi GUI & desktop environment.
 | [prime-gpu](desktop/prime-gpu.md) | Hybrid graphics: Intel ↔ RTX 4050 |
 | [workspace-switching](desktop/workspace-switching.md) | Alt+Tab & dock: isolasi per workspace atau gabung |
 | [shortcut](desktop/shortcut.md) | Daftar shortcut keyboard GNOME: jendela, workspace, tiling, dock, layar, shortcut global app |
+| [grid-overview](desktop/grid-overview.md) | Ekstensi buatan sendiri: grid rapi di tampilan `Super`, `Super+G` menata jendela asli |
 | [protege](desktop/protege.md) | Editor ontologi OWL + reasoner & SPARQL (kuliah RSBP) |
 | [jaamsim](desktop/jaamsim.md) | Simulator kejadian diskrit (.jar, dijalankan dengan Java) untuk matkul Pemodelan & Simulasi |
 | [staruml](desktop/staruml.md) | Pemodelan UML berbasis GUI, dari .deb lepas |

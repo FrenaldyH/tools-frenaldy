@@ -1,0 +1,8 @@
+{
+  "uuid": "grid-overview@fren",
+  "name": "Grid Overview",
+  "description": "Even window grid in the overview, and Super+G to tile the real windows the same way.",
+  "shell-version": ["50"],
+  "settings-schema": "org.gnome.shell.extensions.grid-overview",
+  "version": 1
+}

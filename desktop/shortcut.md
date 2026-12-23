@@ -52,6 +52,7 @@ Perilaku `Alt+Tab` (semua workspace atau hanya workspace aktif) dijelaskan di [w
 | Maksimal | `Super+↑` (atau `Super+KP_5`) | bawaan ekstensi |
 | Kembalikan ukuran | `Super+↓` | bawaan ekstensi |
 | Setengah atas / bawah | `Super+KP_8` / `Super+KP_2` | bawaan ekstensi |
+| Tata semua jendela di workspace ini ke grid rapi | `Super+G` | [grid-overview](grid-overview.md) (buatan sendiri) |
 | Seperempat layar | `Super+KP_7` kiri-atas · `Super+KP_9` kanan-atas · `Super+KP_1` kiri-bawah · `Super+KP_3` kanan-bawah | bawaan ekstensi |
 
 Tiling Assistant menonaktifkan versi bawaan mutter (`toggle-tiled-left/right` dan tiling di tepi layar) agar tidak bentrok; itu dicatat sendiri oleh
@@ -120,7 +121,7 @@ Catatan lain:
 
 | Alat | Catatan |
 |---|---|
-| WezTerm (terminal) | [wezterm](../terminal/wezterm.md): `wezterm.lua` tidak mendefinisikan tombol, jadi semuanya bawaan WezTerm |
+| WezTerm (terminal) | [wezterm](../terminal/wezterm.md): bawaan WezTerm, ditambah `Ctrl+Shift+S` untuk memilih remote |
 | VS Code | [code](../dev/code.md): tidak ada `keybindings.json`, jadi semuanya bawaan |
 | Shell: riwayat, file, folder | [fzf](../terminal/fzf.md) (`Ctrl+R`, `Ctrl+T`, `Alt+C`), [bash](../terminal/bash.md) |
 | `Alt+Tab` per workspace | [workspace-switching](workspace-switching.md) |
@@ -154,11 +155,11 @@ Catatan lain:
 
 Semua shortcut GNOME bawaan; **tidak ada shortcut yang saya ubah sendiri** (0 dari 3 skema, dibandingkan dengan skema bawaan GNOME).
 Satu-satunya perbedaan dari bawaan di sekitar shortcut berasal dari ekstensi Tiling Assistant (membuat `toggle-tiled-left/right` dan tiling tepi layar
-dikosongkan), plus opsi `maximize-with-gap` dan `tiling-popup-all-workspace` yang bernilai `true` (siapa yang mengaturnya belum saya cek).
+dikosongkan) dan `Super+G` dari [grid-overview](grid-overview.md) (23 Des 2026), plus opsi `maximize-with-gap` dan `tiling-popup-all-workspace` yang bernilai `true` (siapa yang mengaturnya belum saya cek).
 Dock di sisi kiri dan tetap (`dock-fixed`). Shortcut global aplikasi: Notion dan Zoom (bagian 7).
 `Alt+Tab` hanya menampilkan jendela di workspace aktif: itu juga **nilai bawaan skema** di sistem ini (`current-workspace-only = true`, `dconf` kosong), bukan
 setelan yang saya ubah.
 
 ---
 
-← `workspace-switching.md` · → `protege.md`
+← `workspace-switching.md` · → `grid-overview.md`

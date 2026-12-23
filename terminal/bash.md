@@ -42,8 +42,11 @@ Lalu `reload`.
 
 ## 4. Di setup saya
 
-- `.bashrc` memuat: starship, alias eza/bat/fd, zoxide, fzf, judul jendela WezTerm, alias `reload` dan `bashrc`.
+- `.bashrc` memuat: starship, alias eza/bat/fd, zoxide, fzf, judul tab WezTerm, nvm, alias `reload` dan `bashrc`.
 - `alias ..='cd ..'` dan `alias ....='cd ~'`. `....` dulunya `cd ../..`, diubah 1 Nov 2026 agar sekali ketik langsung ke home.
+- `before_prompt` berjalan sekali sebelum tiap prompt (hook `starship_precmd_user_func`): judul tab dan `history -a`, jadi perintah dari satu terminal langsung terbaca di terminal yang dibuka sesudahnya. Riwayat 50.000 baris.
+- nvm dimuat saat `nvm` pertama kali dipanggil; `node`, `npm`, dan `claude` tetap langsung ada di `PATH`. Waktu buka shell turun dari ±430 ms ke ±90 ms (23 Des 2026).
+- Jebakan: `PATH` memakai Node versi **terbaru** yang terpasang, bukan alias `default` milik nvm.
 - Prinsip: satu tool satu tanggung jawab; tidak ada skrip latar belakang hanya untuk mempercantik terminal.
 
 ---
