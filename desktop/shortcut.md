@@ -30,8 +30,8 @@ Shortcut terminal, editor, dan shell **tidak disalin ke sini**; lihat bagian 8.
 | Pindahkan / ubah ukuran dengan keyboard | `Alt+F7` / `Alt+F8` | bawaan |
 | Tampilkan desktop | `Super+D`, `Ctrl+Alt+D`, `Ctrl+Super+D` | bawaan |
 | Jalankan perintah | `Alt+F2` | bawaan |
-| Lompat ke workspace 1–4 | `Super+F1` … `Super+F4` | diubah |
-| Bawa jendela ke workspace 1–4 | `Super+Shift+F1` … `Super+Shift+F4` | diubah |
+| Lompat ke workspace 1–12 | `Super+F1` … `Super+F12` | diubah |
+| Bawa jendela ke workspace 1–12 | `Super+Shift+F1` … `Super+Shift+F12` | diubah |
 | Pindah workspace kiri / kanan | `Super+PageUp` / `Super+PageDown`, `Super+Alt+←/→`, `Ctrl+Alt+←/→` | bawaan |
 | Pindah workspace atas / bawah | `Ctrl+Alt+↑` / `Ctrl+Alt+↓` | bawaan |
 | Ke workspace pertama / terakhir | `Super+Home` / `Super+End` | bawaan |
@@ -153,8 +153,8 @@ Catatan lain:
 
 ## 11. Di setup saya
 
-Shortcut GNOME yang saya ubah (23 Des 2026): `switch-to-workspace-1…4` dan `move-to-workspace-1…4` (`Super[+Shift]+F1…F4`), serta `help` yang dikosongkan.
-Workspace tetap 4 buah, lihat [workspace-switching](workspace-switching.md).
+Shortcut GNOME yang saya ubah (23 Des 2026): `switch-to-workspace-1…12` dan `move-to-workspace-1…12` (`Super[+Shift]+F1…F12`), serta `help` yang dikosongkan.
+Jumlah workspace dinamis (bawaan), lihat [workspace-switching](workspace-switching.md).
 Perbedaan lain dari bawaan berasal dari ekstensi Tiling Assistant (membuat `toggle-tiled-left/right` dan tiling tepi layar
 dikosongkan) dan `Super+G` dari [grid-overview](grid-overview.md) (23 Des 2026), plus opsi `maximize-with-gap` dan `tiling-popup-all-workspace` yang bernilai `true` (siapa yang mengaturnya belum saya cek).
 Dock di sisi kiri dan tetap (`dock-fixed`). Shortcut global aplikasi: Notion dan Zoom (bagian 7).
