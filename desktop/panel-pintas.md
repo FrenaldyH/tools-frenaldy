@@ -28,7 +28,7 @@ membatalkan mengosongkannya lagi. Tenggat yang sudah lewat berwarna merah. Tampi
 2. Di pengaturan koneksi, Capabilities: **Read content**, **Update content**, **Insert content**, dan **Read user information without email**.
 3. Salin token API-nya.
 4. `python3 ~/Tools/desktop/panel-pintas@fren/simpan-token.py`, tempel, Enter.
-5. Di Notion, buka database **College** → `•••` → **Connections** → `panel-pintas`. Ulangi di **Life**.
+5. Di Notion, buka database **College** → `•••` → **Connections** → `fren-ubuntu` (nama koneksi saya). Ulangi di **Life**.
    Menambahkannya di halaman *Gabungan* saja tidak cukup: tampilan tertaut tidak memberi akses ke database aslinya.
 
 Database lain ikut tampil bila dibagikan ke integrasi itu **dan** punya properti tipe *Status*.
@@ -63,7 +63,7 @@ Matikan: `gnome-extensions disable panel-pintas@fren`. Uji klien: `gjs -m notion
 - Kalender: aplikasi web Brave `brave-kjbdgfilnfhdoflbpgamdcdgpehopbep-Default.desktop` (konstanta `CALENDAR_APP` di `extension.js`).
 - Notion API versi `2025-09-03`; database tugas saya: `College` dan `Life` (halaman *Gabungan* menampilkan keduanya).
 - Dipasang lewat symlink di `~/.local/share/gnome-shell/extensions/`.
-- Diuji dengan server Notion tiruan. Token asli sudah diterima Notion (24 Des); daftar tugas asli belum diuji (menunggu akses database).
+- Diuji dengan server Notion tiruan. Pembacaan dari Notion asli sudah diuji (24 Des: College dan Life terbaca); mencentang dan menambah di data asli belum.
 
 ---
 
