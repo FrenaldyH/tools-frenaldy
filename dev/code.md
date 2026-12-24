@@ -44,19 +44,9 @@ VS Code 1.149.0, di `/usr/bin/code`.
 
 `alias bashrc='code ~/.bashrc'`. Claude Code berjalan sebagai ekstensi VS Code.
 
-Peacock memberi warna otomatis ke setiap proyek yang belum berwarna (`peacock.surpriseMeOnStartup`, urut dari 9 warna favorit gelap bernuansa Kanagawa; semua profil).
-Cara Peacock memilih: proyek yang sudah punya `peacock.color` dibiarkan; yang belum mendapat warna favorit berikutnya menurut penghitungnya sendiri.
-Ia **tidak** memeriksa warna yang sudah dipakai proyek lain, jadi:
-
-- warna yang dipasang manual tidak menggeser penghitung, dan bisa kembar dengan proyek baru;
-- mengubah daftar favorit mengulang penghitung dari atas → taruh warna yang belum terpakai paling atas;
-- proyek ke-10 dan seterusnya pasti mengulang (hanya ada 9 warna).
-
-Berlaku di semua profil lewat `workbench.settings.applyToAllProfiles` (24 Des 2026), asalkan Peacock terpasang di profil itu:
-`code --install-extension johnpapa.vscode-peacock --profile "<nama>"`. Tema (`Kanagawa`) tetap per profil.
-Warnanya disimpan di `.vscode/settings.json` proyek itu. Folder `.vscode/` diabaikan di semua repo lewat
-`~/.config/git/ignore` (gitignore global); untuk repo yang memang ingin membagikannya: `git add -f .vscode/<berkas>`. Ganti: `Ctrl+Shift+P` → "Peacock: Change to a Favorite Color".
+Warna jendela per proyek: [peacock](peacock.md). Folder `.vscode/` diabaikan di semua repo lewat `~/.config/git/ignore` (gitignore global);
+untuk repo yang memang ingin membagikannya: `git add -f .vscode/<berkas>`. Tema (`Kanagawa`) berlaku per profil.
 
 ---
 
-← `wails.md` · → `gh.md`
+← `wails.md` · → `peacock.md`

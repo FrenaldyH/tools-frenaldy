@@ -105,6 +105,7 @@ Tool pengembangan.
 | [git](dev/git.md) | Version control — riwayat kode via commit & branch |
 | [wails](dev/wails.md) | CLI app desktop Go + web frontend |
 | [code](dev/code.md) | Editor VS Code — CLI & shortcut inti |
+| [peacock](dev/peacock.md) | Warna jendela VS Code per proyek, dan perintah `warna` agar tidak kembar |
 | [gh](dev/gh.md) | GitHub CLI: PR, CI, repo dari terminal |
 | [postman](dev/postman.md) | Klien API berbasis GUI (snap) |
 

@@ -65,4 +65,4 @@ Repo yang sudah ter-push: `tools-frenaldy` (catatan ini), lihat [git](git.md) un
 
 ---
 
-← `code.md` · → `postman.md`
+← `peacock.md` · → `postman.md`
