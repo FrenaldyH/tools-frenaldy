@@ -35,7 +35,7 @@ Pesannya `perform_next_unlock: assertion failed`: beberapa program meminta kunci
 |---|---|---|
 | `~/.bashrc` | nvm dimuat saat dipakai, judul tab, riwayat 50.000 | `~/.bashrc.bak-2026-12-23`; bandingkan dengan `diff` |
 | `~/.config/wezterm/wezterm.lua` | OpenGL, `animation_fps` 1, warna tepi, SSH domain, `+` mengikuti ssh, konfirmasi tutup | tidak ada cadangan; nilai lama: `WebGpu`, 120, tepi 2px `#7E9CD8`, `NeverPrompt` |
-| `~/.config/Code/User/settings.json` | tema `Kanagawa`; 3 opsi `peacock.surpriseMe…`; `peacock.keepBadgeColor`; 9 warna favorit diganti warna redup | `settings.json.bak-2026-12-24` = sebelum warna redup; tema lama `Catppuccin Frappé` |
+| `~/.config/Code/User/settings.json` | tema `Kanagawa`; 3 opsi `peacock.surpriseMe…`; `peacock.keepBadgeColor`; `workbench.settings.applyToAllProfiles`; 9 warna favorit diganti warna redup | `settings.json.bak-2026-12-24` = sebelum warna redup; tema lama `Catppuccin Frappé` |
 | `~/.config/variety/variety.conf` | sumber = folder lukisan, tiap 1 jam | `variety.conf.bak-2026-12-24` |
 | `~/.config/git/ignore` | baris `.vscode/` | hapus baris itu |
 | `~/.ssh/dptsi/config` (22 Des) | alias `dptsi-<akun>[-ts]` | alias lama per GPU dan `vpn-up.sh` dihapus |

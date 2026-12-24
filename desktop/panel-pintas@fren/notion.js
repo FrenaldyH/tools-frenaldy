@@ -13,17 +13,24 @@ function describe(source) {
     const title = props.find(([, p]) => p.type === 'title');
     if (!status || !title)
         return null;
-    const {options, groups} = status[1].status;
+    const {options: states, groups} = status[1].status;
     const complete = groups.find(g => g.name === 'Complete') ?? groups.at(-1);
     const dates = props.filter(([, p]) => p.type === 'date').map(([n]) => n);
     const due = dates.find(n => /^(due|deadline)$/i.test(n)) ?? dates.find(n => !/done/i.test(n));
-    const done = options.filter(o => complete.option_ids.includes(o.id)).map(o => o.name);
+    const done = states.filter(o => complete.option_ids.includes(o.id)).map(o => o.name);
+    const options = p => p.select.options.map(({name, color}) => ({name, color}));
+    const priority = props.find(([n, p]) => p.type === 'select' && /^(priority|prioritas)$/i.test(n));
     const assignee = props.find(([n, p]) => p.type === 'people' && n === 'Assignee');
     return {
         id: source.id,
         name: plain(source.title),
         title: title[0],
         status: status[0],
+        states: states.map(({name, color}) => ({name, color})),
+        priority: priority?.[0],
+        priorities: priority ? options(priority[1]) : [],
+        // Shown as plain text, for example Role and Task type
+        tags: props.filter(([, p]) => p.type === 'multi_select').map(([n]) => n),
         due,
         doneDate: dates.find(n => /^done date$/i.test(n)),
         assignee: assignee?.[0],
@@ -87,6 +94,9 @@ export class Notion {
                 id: page.id,
                 title: plain(page.properties[source.title].title) || '(tanpa judul)',
                 status: page.properties[source.status].status?.name,
+                priority: page.properties[source.priority]?.select?.name ?? null,
+                tags: source.tags.map(name => ({name, values: page.properties[name].multi_select.map(o => o.name)}))
+                    .filter(tag => tag.values.length),
                 due: page.properties[source.due]?.date?.start?.slice(0, 10) ?? null,
                 source,
             }));
@@ -94,15 +104,20 @@ export class Notion {
         return lists.flat().sort((a, b) => (a.due ?? '9999').localeCompare(b.due ?? '9999'));
     }
 
-    // Tick a task (or undo it); also fills "Done Date" where the database has one
-    setDone(task, done) {
+    // Change the status; "Done Date" follows it where the database has one
+    setStatus(task, name) {
         const {status, finish, doneDate} = task.source;
-        const properties = {[status]: {status: {name: done ? finish : task.status}}};
+        const properties = {[status]: {status: {name}}};
         if (doneDate) {
             const today = GLib.DateTime.new_now_local().format('%Y-%m-%d');
-            properties[doneDate] = {date: done ? {start: today} : null};
+            properties[doneDate] = {date: name === finish ? {start: today} : null};
         }
         return this._call('PATCH', `/v1/pages/${task.id}`, {properties});
+    }
+
+    setPriority(task, name) {
+        return this._call('PATCH', `/v1/pages/${task.id}`,
+            {properties: {[task.source.priority]: {select: {name}}}});
     }
 
     // The only person in the workspace, so new tasks show up in "My tasks"

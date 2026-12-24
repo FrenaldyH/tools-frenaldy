@@ -7,6 +7,8 @@ export function startMock() {
         'Task name': {title: [{plain_text: title}]},
         Status: {status: {name: status}},
         'Done Date': {date: null},
+        Priority: {select: null},
+        Role: {multi_select: ds === 'college' ? [{name: 'Asdos'}] : []},
         Deadline: {date: due ? {start: due} : null},
     }});
     const pages = [
@@ -14,14 +16,16 @@ export function startMock() {
         page('p2', 'college', 'Isi logbook', 'Not started', '2026-12-20'),
         page('p3', 'life', 'Tanpa tanggal', 'Not started', null),
     ];
-    const option = (id, name) => ({id, name});
+    const option = (id, name, color = 'default') => ({id, name, color});
     const source = (id, name, cancel) => ({id, title: [{plain_text: name}], properties: {
         'Task name': {type: 'title'},
         Status: {type: 'status', status: {
-            options: [option('a', 'Not started'), option('b', 'In progress'), option('x', cancel), option('c', 'Done')],
-            groups: [{name: 'To-do', option_ids: ['a']}, {name: 'In progress', option_ids: ['b']}, {name: 'Complete', option_ids: ['x', 'c']}],
+            options: [option('a', 'Not started'), option('b', 'In progress', 'blue'), option('h', 'On hold', 'purple'), option('x', cancel, 'red'), option('c', 'Done', 'green')],
+            groups: [{name: 'To-do', option_ids: ['a']}, {name: 'In progress', option_ids: ['b', 'h']}, {name: 'Complete', option_ids: ['x', 'c']}],
         }},
         'Done Date': {type: 'date'},
+        Priority: {type: 'select', select: {options: [option('1', 'High', 'red'), option('2', 'Medium', 'yellow'), option('3', 'Low', 'green')]}},
+        Role: {type: 'multi_select'},
         Deadline: {type: 'date'},
         Assignee: {type: 'people'},
     }});

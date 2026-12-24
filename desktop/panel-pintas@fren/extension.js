@@ -24,6 +24,13 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', '
 const COLORS = {College: '#d27e99', Life: '#98bb6c'};
 const colorOf = source => COLORS[source.name] ?? '#7e9cd8';
 
+// Notion option colors, softened for a dark menu
+const OPTION_COLORS = {
+    red: '#e46876', orange: '#ffa066', yellow: '#e6c384', green: '#98bb6c', blue: '#7e9cd8',
+    purple: '#957fb8', pink: '#d27e99', brown: '#b6927b', gray: '#a6a69c',
+};
+const optionColor = option => OPTION_COLORS[option?.color] ?? '#c8c093';
+
 // Ask the token.js helper. The keyring must never be touched from this process,
 // see the note in token.js. `timeout` guarantees that this always returns.
 async function readToken(helper, unlock) {
@@ -111,7 +118,8 @@ class TasksButton extends PanelMenu.Button {
                 this.refresh();
         });
         this._timer = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, REFRESH_SECONDS, () => {
-            this.refresh();
+            if (!this.menu.isOpen) // do not collapse a task that is being edited
+                this.refresh();
             return GLib.SOURCE_CONTINUE;
         });
         this.refresh();
@@ -203,13 +211,18 @@ class TasksButton extends PanelMenu.Button {
         this._message(error.message);
     }
 
-    // One task: click to tick it, click again to undo
+    // One task. The box ticks it; the row itself unfolds the other columns.
     _addRow(task) {
-        const item = new PopupMenu.PopupMenuItem('');
-        item.label.x_expand = true;
-        item.insert_child_at_index(new St.Label({
-            text: '●', style: `color: ${colorOf(task.source)};`, y_align: Clutter.ActorAlign.CENTER,
-        }), 1);
+        const {source} = task;
+        const item = new PopupMenu.PopupSubMenuMenuItem('');
+        const current = {status: task.status, priority: task.priority};
+        const isDone = () => source.done.includes(current.status);
+
+        const box = new St.Button({can_focus: true, y_align: Clutter.ActorAlign.CENTER});
+        const dot = new St.Label({text: '●', style: `color: ${colorOf(source)};`, y_align: Clutter.ActorAlign.CENTER});
+        item.insert_child_at_index(dot, 1);
+        item.insert_child_at_index(box, 2);
+
         const due = new St.Label({y_align: Clutter.ActorAlign.CENTER});
         if (task.due) {
             const [, month, day] = task.due.split('-').map(Number);
@@ -217,27 +230,72 @@ class TasksButton extends PanelMenu.Button {
             const today = GLib.DateTime.new_now_local().format('%Y-%m-%d');
             due.style = task.due < today ? 'color: #e46876;' : 'color: #a6a69c;';
         }
-        item.add_child(due);
+        item.insert_child_below(due, item._triangleBin);
 
-        let done = false;
-        const paint = () => (item.label.text = `${done ? '☑' : '☐'}  ${task.title}`);
+        // Title, and below it the columns that have a value
+        const paint = () => {
+            const part = (name, color) => `<span foreground="${color}">${GLib.markup_escape_text(name, -1)}</span>`;
+            const details = [part(current.status, optionColor(source.states.find(o => o.name === current.status)))];
+            if (current.priority)
+                details.push(part(current.priority, optionColor(source.priorities.find(o => o.name === current.priority))));
+            details.push(...task.tags.map(tag => part(tag.values.join(', '), '#a6a69c')));
+            item.label.clutter_text.set_markup(
+                `${GLib.markup_escape_text(task.title, -1)}\n<small>${details.join('  ·  ')}</small>`);
+            box.label = isDone() ? '☑' : '☐';
+        };
         paint();
-        // Replacing activate() keeps the menu open after a click
-        item.activate = async () => {
-            item.reactive = false;
+
+        // Send one change, then show it; the open count follows the status
+        const change = async (field, name, send) => {
+            if (current[field] === name || !this._client)
+                return;
+            const wasDone = isDone();
             try {
-                await this._client.setDone(task, !done);
-                done = !done;
-                if (this._alive) {
-                    paint();
-                    this._count.text = `${Number(this._count.text) + (done ? -1 : 1)}`;
-                    item.reactive = true;
-                }
+                await send(name);
+                if (!this._alive)
+                    return;
+                current[field] = name;
+                this._count.text = `${Number(this._count.text) + Number(wasDone) - Number(isDone())}`;
+                paint();
+                rows.forEach(row => row.paint());
             } catch (e) {
                 this._fail(e);
             }
         };
+        const setStatus = name => change('status', name, n => this._client.setStatus(task, n));
+        const setPriority = name => change('priority', name, n => this._client.setPriority(task, n));
+        box.connect('clicked', () => setStatus(isDone() ? task.status : source.finish));
+
+        const rows = [this._optionRow('Status', source.states, () => current.status, setStatus)];
+        if (source.priorities.length)
+            rows.push(this._optionRow('Prioritas', source.priorities, () => current.priority, setPriority));
+        rows.forEach(row => item.menu.addMenuItem(row.item));
+        task.tags.forEach(tag => item.menu.addMenuItem(
+            new PopupMenu.PopupMenuItem(`${tag.name}: ${tag.values.join(', ')}`, {reactive: false})));
+        item.menu.addAction('Buka halaman ini di Notion', () => {
+            this.menu.close();
+            Gio.AppInfo.launch_default_for_uri(`notion://www.notion.so/${task.id.replaceAll('-', '')}`, null);
+        });
         this._list.addMenuItem(item);
+    }
+
+    // A line of small buttons, one per option; the chosen one is filled
+    _optionRow(title, options, chosen, choose) {
+        const item = new PopupMenu.PopupBaseMenuItem({reactive: false, can_focus: false});
+        item.add_child(new St.Label({text: title, width: 70, y_align: Clutter.ActorAlign.CENTER}));
+        const buttons = options.map(option => {
+            const button = new St.Button({label: option.name, can_focus: true});
+            button.connect('clicked', () => choose(option.name));
+            item.add_child(button);
+            return button;
+        });
+        const paint = () => buttons.forEach((button, i) => {
+            const color = optionColor(options[i]);
+            const look = options[i].name === chosen() ? `background-color: ${color}; color: #1f1f28;` : `color: ${color};`;
+            button.style = `${look} border: 1px solid ${color}; border-radius: 8px; padding: 2px 8px; font-size: 90%;`;
+        });
+        paint();
+        return {item, paint};
     }
 
     async _add() {

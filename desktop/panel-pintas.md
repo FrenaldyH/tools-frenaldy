@@ -12,10 +12,13 @@ GNOME Shell 50.1. Sumber: [panel-pintas@fren/](panel-pintas@fren/).
 |---|---|
 | Buka kalender | klik ikon kalender di panel |
 | Lihat tugas terbuka | klik `✓ n` di panel |
-| Tandai selesai / batalkan | klik barisnya; klik lagi untuk batal (selama belum disegarkan) |
+| Tandai selesai / batalkan | klik kotak `☐`; klik lagi untuk batal (selama belum disegarkan) |
+| Ganti status atau prioritas | klik judul tugas, lalu pilih |
+| Lihat Role dan Task type | tertulis di bawah judul, lengkapnya saat dibuka |
+| Buka satu tugas di Notion | klik judul → "Buka halaman ini di Notion" |
 | Tambah tugas | pilih database dengan tombol di kanan kotak (College / Life), ketik, Enter |
 | Muat ulang daftar | "Segarkan" (otomatis tiap 5 menit) |
-| Isi tanggal, catatan | "Buka Notion" (membuka [aplikasinya](notion.md); web hanya bila aplikasi tidak ada) |
+| Isi tanggal, Role, Task type, catatan | "Buka Notion" (membuka [aplikasinya](notion.md); web hanya bila aplikasi tidak ada) |
 
 Titik warna = database (College merah muda, Life hijau). Mencentang mengubah status menjadi **Done** dan mengisi **Done Date** bila ada;
 membatalkan mengosongkannya lagi. Tenggat yang sudah lewat berwarna merah. Tampil paling banyak 15 tugas, urut tenggat.
@@ -67,7 +70,7 @@ Matikan: `gnome-extensions disable panel-pintas@fren`. Uji klien: `gjs -m notion
 - Kalender: aplikasi web Brave `brave-kjbdgfilnfhdoflbpgamdcdgpehopbep-Default.desktop` (konstanta `CALENDAR_APP` di `extension.js`).
 - Notion API versi `2025-09-03`; database tugas saya: `College` dan `Life` (halaman *Gabungan* menampilkan keduanya).
 - Dipasang lewat symlink di `~/.local/share/gnome-shell/extensions/`.
-- Diuji dengan server Notion tiruan, dan dengan keyring terkunci bersama program lain (24 Des). Pembacaan dari Notion asli sudah diuji (24 Des: College dan Life terbaca); mencentang dan menambah di data asli belum.
+- Diuji dengan server Notion tiruan, dan dengan keyring terkunci bersama program lain (24 Des). Pembacaan dari Notion asli sudah diuji (24 Des: College dan Life terbaca); mengubah status, prioritas, dan menambah di data asli belum.
 
 ---
 
