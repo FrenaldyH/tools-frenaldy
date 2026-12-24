@@ -29,6 +29,9 @@
 | Statistik penyimpanan tidak muncul (tanpa error) | `gir1.2-gtop-2.0` tidak ada | `find /usr/lib -name "GTop*.typelib"` |
 | Ragu sumber suhu | - | `ls /sys/class/hwmon/*/name \| xargs cat` |
 
+| Baterai lebih boros saat GPU dipantau | `show-gpu` menjalankan `nvidia-smi` terus, yang bisa mencegah GPU NVIDIA tidur (dugaan, belum diukur) | matikan *Show GPU* saat memakai baterai |
+| GPU Intel tidak tampil | Vitals hanya membaca NVIDIA bila `nvidia-smi` ada | `intel_gpu_top` |
+
 `lm-sensors` **tidak** diperlukan; ia hanya menyediakan CLI `sensors`.
 
 ---
@@ -37,7 +40,7 @@
 
 `update-time` 5 s · posisi panel 2 · semua kelompok sensor aktif (suhu, prosesor, memori, jaringan, GPU, baterai, kipas,
 voltase) · IP publik aktif · `storage-path` `/` · `monitor-cmd` `gnome-system-monitor`.
-Di panel (sejak 24 Des 2026): CPU, memori, suhu tertinggi.
+Di panel (24 Des 2026): suhu tertinggi, memori, CPU, memori GPU, pemakaian GPU, uptime. Grup GPU aktif (`show-gpu`).
 
 ---
 

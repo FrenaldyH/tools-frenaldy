@@ -58,4 +58,4 @@ Neo4j (RSBP TM-10), GraphDB/Fuseki, atau `rdflib`/`owlready2` di Python.
 
 ---
 
-← `panel-pintas.md` · → `jaamsim.md`
+← `google-calendar.md` · → `jaamsim.md`

@@ -18,6 +18,7 @@ Konfigurasi: `~/.config/wezterm/wezterm.lua` (Lua). Muat ulang: `Ctrl+Shift+R`.
 | Cari aksi yang lupa tombolnya | `Ctrl+Shift+P` |
 | Keluar dari mode apa pun | `Escape` |
 | Muat ulang konfigurasi | `Ctrl+Shift+R` |
+| Tab baru ke server yang sama dengan tab aktif | `+` atau `Ctrl+Shift+T` (juga untuk `ssh` yang diketik manual; password diminta lagi) |
 | Bagi panel ke samping / ke bawah | `Ctrl+Shift+Alt+5` / `Ctrl+Shift+Alt+'` |
 | Pindah panel / perbesar panel sementara | `Ctrl+Shift+←/→/↑/↓` / `Ctrl+Shift+Z` |
 | Buka tab ke remote mana pun | `Ctrl+Shift+S`, ketik nama host, Enter (tab berikutnya ke remote yang sama: `+` atau `Ctrl+Shift+T`) |
@@ -61,7 +62,8 @@ ketahuan bila berkas memakai `wezterm.config_builder()`, bukan `{}`.
 - Mengatur prompt atau alias di sini → salah tempat; itu urusan starship dan `.bashrc`.
 - Font tanpa Nerd Font → ikon eza/starship tampil sebagai kotak.
 - `front_end = "WebGpu"` + Wayland: panic `BadDisplay` (`wgpu-hal ... egl.rs`) saat WezTerm keluar, dan CPU diam ±21% (OpenGL 2–4%). Cek: `journalctl --user -g "panicked at"`.
-- Tab yang menjalankan `ssh` biasa tetap tab **lokal**: `+` membuka shell lokal. Hanya tab di dalam SSH domain yang diwariskan `+` (bawaan `+` dan `Ctrl+Shift+T` = `SpawnTab(CurrentPaneDomain)`).
+- Bawaan WezTerm: tab yang menjalankan `ssh` manual dianggap tab **lokal**, jadi `+` membuka shell lokal. Di sini diatasi fungsi `new_tab` di `wezterm.lua`:
+  perintah `ssh host` diulang di tab baru. `ssh host perintah` dan terowongan `-N`/`-f` sengaja tidak diulang. Klik kanan `+` tetap membuka daftar.
 - Ubah ukuran panel (`Ctrl+Shift+Alt+panah`) bentrok dengan GNOME, yang memakainya untuk memindah jendela antar workspace. Seret garis batas panel dengan mouse.
 - `front_end` baru berlaku setelah semua jendela WezTerm ditutup; `Ctrl+Shift+R` tidak cukup.
 

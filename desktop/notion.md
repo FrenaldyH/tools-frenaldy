@@ -45,6 +45,9 @@ remote `notion-origin` (`app.linux-packages.notion.com`). Bukan dari Flathub dan
 Flatpak mode user · app ID `com.notion.app.desktop.notion` · pembuka bawaan `text/markdown` dan `notion://` = Notion
 (per 2026-12-21). Folder data `~/.var/app/com.notion.app.desktop.notion` belum ada saat dicatat (belum pernah dijalankan).
 
+Tugas: database `College` dan `Life`, digabung di halaman *Gabungan*. Koneksi API `fren-ubuntu` (24 Des 2026) dipakai [panel-pintas](panel-pintas.md)
+untuk menampilkan, mencentang, dan menambah tugas dari panel atas.
+
 ---
 
 ← `staruml.md` · → `README.md` (indeks)

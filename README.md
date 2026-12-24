@@ -61,6 +61,7 @@ Aplikasi GUI & desktop environment.
 | [grid-overview](desktop/grid-overview.md) | Ekstensi buatan sendiri: grid rapi di tampilan `Super`, `Super+G` menata jendela asli |
 | [kanagawa](desktop/kanagawa.md) | Tema tampilan: wallpaper lukisan Jepang, warna biru, dan cara menggantinya |
 | [panel-pintas](desktop/panel-pintas.md) | Ekstensi buatan sendiri: tombol Google Calendar dan tugas Notion di panel |
+| [google-calendar](desktop/google-calendar.md) | Sinkron Google Calendar ke GNOME dan aplikasi webnya |
 | [protege](desktop/protege.md) | Editor ontologi OWL + reasoner & SPARQL (kuliah RSBP) |
 | [jaamsim](desktop/jaamsim.md) | Simulator kejadian diskrit (.jar, dijalankan dengan Java) untuk matkul Pemodelan & Simulasi |
 | [staruml](desktop/staruml.md) | Pemodelan UML berbasis GUI, dari .deb lepas |

@@ -67,4 +67,4 @@ Matikan: `gnome-extensions disable panel-pintas@fren`. Uji klien: `gjs -m notion
 
 ---
 
-← `kanagawa.md` · → `protege.md`
+← `kanagawa.md` · → `google-calendar.md`
