@@ -46,9 +46,6 @@ export default class PanelPintasExtension extends Extension {
 
         this._calendarPopup = new AppPopup(this._calendar, 'Google Calendar', CALENDAR_APP, CALENDAR_SIZE);
         this._popup = new AppPopup(this._tasks, 'Tugas', TASKS_APP);
-        // Sent by the Tugas window on Escape, because a popup may not minimize itself
-        this._signal = Gio.DBus.session.signal_subscribe('id.fren.Tugas', 'id.fren.Tugas', 'Hide', '/id/fren/Tugas', null,
-            Gio.DBusSignalFlags.NONE, () => this._popup.hide());
         this._settings = this.getSettings();
         Main.wm.addKeybinding('toggle-tasks', this._settings, Meta.KeyBindingFlags.IGNORE_AUTOREPEAT,
             Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW, () => this._popup.toggle());
@@ -63,7 +60,6 @@ export default class PanelPintasExtension extends Extension {
 
     disable() {
         Main.wm.removeKeybinding('toggle-tasks');
-        Gio.DBus.session.signal_unsubscribe(this._signal);
         this._popup.destroy();
         this._calendarPopup.destroy();
         this._stop.cancel();

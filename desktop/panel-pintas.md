@@ -15,7 +15,7 @@ tombol panel (extension.js) ──klik──► popup Tugas (app.js, ui.js) ─�
 ```
 
 Keduanya aplikasi terpisah (kalender = aplikasi web Brave), tetapi `popup.js` membuatnya bersikap sebagai popup: menempel di bawah tombolnya, menutup sendiri saat klik di luar,
-dan tidak muncul di `Alt+Tab`, dock, atau overview. Hanya satu popup yang terbuka pada satu waktu. Tombol panel sengaja hanya menampilkan angka dan membuka popup. Semua kode Notion dan keyring berjalan di proses lain, supaya
+dan tidak muncul di `Alt+Tab`, dock, atau overview selama tertutup. Hanya satu popup yang terbuka pada satu waktu. Tombol panel sengaja hanya menampilkan angka dan membuka popup. Semua kode Notion dan keyring berjalan di proses lain, supaya
 kesalahannya tidak menjatuhkan GNOME Shell ([audit-perubahan](audit-perubahan.md)).
 
 ---
@@ -24,7 +24,9 @@ kesalahannya tidak menjatuhkan GNOME Shell ([audit-perubahan](audit-perubahan.md
 
 | Saya ingin... | Caranya |
 |---|---|
-| Buka / sembunyikan kalender | klik ikon kalender di panel |
+| Buka / sembunyikan kalender | klik ikon kalender di panel; tombol minimize di jendelanya juga menyembunyikan |
+| Kalender memenuhi layar | tombol maximize; pembukaan berikutnya kembali seukuran popup |
+| Tutup kalender sepenuhnya | tombol X; pembukaan berikutnya memuat ulang halamannya |
 | Kalender dalam jendela penuh | `calendar.google.com` di Brave biasa; aplikasi webnya selalu tampil sebagai popup |
 | Buka / sembunyikan popup Tugas | `Super+T`, atau klik `✓ n` di panel. Klik di luar juga menutupnya; tulisan yang belum disimpan tetap ada |
 | Kembali ke daftar, lalu sembunyikan | `Esc` |
@@ -80,9 +82,10 @@ Database lain ikut tampil bila dibagikan ke koneksi itu **dan** punya properti t
 | Database tidak muncul | belum dibagikan ke koneksi | bagian 3 langkah 5 |
 | Tugas baru tanpa Assignee | izin *Read user information* belum aktif, atau workspace berisi lebih dari satu orang | aktifkan izinnya |
 | Popup muncul sebagai jendela biasa | ekstensi mati, jadi `popup.js` tidak berjalan | `gnome-extensions enable panel-pintas@fren` |
+| Popup ngebug setelah tombol jendelanya diklik (sebelum 24 Des 19.00) | GNOME menolak minimize untuk jendela yang disembunyikan dari daftar | sudah diperbaiki di `popup.js`; login ulang |
 | Error jendela | | jalankan `gjs -m app.js` dari terminal |
 
-Uji: `gjs -m notion.test.js` (klien) dan `gjs -m ui.test.js` (jendela, memakai server tiruan). Token: `gjs -m token.js >/dev/null; echo $?` (0 terbaca, 2 belum ada, 3 terkunci).
+Uji: `gjs -m notion.test.js` (klien) dan `gjs -m ui.test.js` (jendela, memakai server tiruan). Popup: `uji/popup.test.sh` dan `uji/popup.test.sh brave`, di sesi GNOME terpisah yang tidak terlihat. Token: `gjs -m token.js >/dev/null; echo $?` (0 terbaca, 2 belum ada, 3 terkunci).
 
 ---
 

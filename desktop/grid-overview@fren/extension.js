@@ -39,7 +39,7 @@ function tileCurrentWorkspace() {
     const windows = workspace.list_windows()
         .filter(w => w.window_type === Meta.WindowType.NORMAL &&
             w.get_monitor() === monitor &&
-            !w.minimized && !w.skip_taskbar && !w.fullscreen && w.resizeable)
+            !w.minimized && !w.skip_taskbar && !w.is_above() && !w.fullscreen && w.resizeable)
         .sort((a, b) => a.get_stable_sequence() - b.get_stable_sequence());
     if (windows.length === 0)
         return;

@@ -118,14 +118,8 @@ class TasksWindow extends Adw.ApplicationWindow {
         add('<Control>r|F5', () => this.refresh());
         add('<Control>w|<Control>q', () => this.close());
         // First back to the list, then hide
-        add('Escape', () => this._split.show_content && this._split.collapsed ? (this._split.show_content = false) : this._hide());
+        add('Escape', () => this._split.show_content && this._split.collapsed ? (this._split.show_content = false) : this.minimize());
         this.add_controller(keys);
-    }
-
-    _hide() {
-        // A popup may not minimize itself, so popup.js does it on this signal
-        Gio.DBus.session.emit_signal(null, '/id/fren/Tugas', 'id.fren.Tugas', 'Hide', null);
-        this.minimize(); // used when the extension is off and this is a normal window
     }
 
     // ---------------------------------------------------------------- layout

@@ -1,5 +1,7 @@
 // Makes an app window behave like a panel popup: it sits under its button, hides when
-// it loses the focus, and stays out of Alt+Tab, the dock and the overview.
+// it loses the focus, and stays out of Alt+Tab, the dock and the overview while hidden.
+// (While open it must stay listed: GNOME refuses to minimize unlisted windows, which
+// breaks the minimize button of the app itself.)
 // The window itself is a separate process; hiding keeps unsaved text.
 import Clutter from 'gi://Clutter';
 import Meta from 'gi://Meta';
@@ -85,12 +87,12 @@ export class AppPopup {
             return;
         this._window = window;
         this._hadFocus = global.display.focus_window === window;
-        window.hide_from_window_list();
         window.make_above();
         window.connectObject(
             'unmanaged', () => (this._window = null),
+            'notify::minimized', () => this._minimizedChanged(),
             'size-changed', () => this._place(), this);
-        this._place(this._size);
+        this._reset();
     }
 
     _show() {
@@ -99,7 +101,7 @@ export class AppPopup {
         window.change_workspace(global.workspace_manager.get_active_workspace());
         Main.wm.skipNextEffect(window.get_compositor_private());
         window.unminimize();
-        this._place();
+        this._reset();
         window.activate(global.get_current_time());
         if (Main.overview.visible)
             Main.overview.hide();
@@ -111,10 +113,17 @@ export class AppPopup {
         this._hadFocus = false;
         // Without this it would fly to the dock like a minimized window
         Main.wm.skipNextEffect(this._window.get_compositor_private());
-        // GNOME refuses to minimize a window that is hidden from the window list
-        this._window.show_in_window_list();
         this._window.minimize();
-        this._window.hide_from_window_list();
+    }
+
+    // Also runs when the app minimizes itself, with its own button or Escape
+    _minimizedChanged() {
+        if (this._window.minimized) {
+            this._hadFocus = false;
+            this._window.hide_from_window_list();
+        } else {
+            this._window.show_in_window_list();
+        }
     }
 
     // Neither a window (menus of the popup included) nor the panel
@@ -136,12 +145,17 @@ export class AppPopup {
             this.hide();
     }
 
-    // Centered under the button, but always fully on the screen
-    _place(size = null) {
-        if (!this._window)
-            return;
+    // Every opening starts as a popup again, also after it was maximized
+    _reset() {
         if (this._window.is_maximized())
             this._window.unmaximize();
+        this._place(this._size);
+    }
+
+    // Centered under the button, but always fully on the screen
+    _place(size = null) {
+        if (!this._window || this._window.is_maximized() || this._window.fullscreen)
+            return; // the user made it large on purpose
         const area = this._window.get_work_area_for_monitor(Main.layoutManager.primaryIndex);
         const {width: oldWidth, height: oldHeight} = this._window.get_frame_rect();
         const width = Math.min(size?.[0] ?? oldWidth, area.width - 2 * GAP);
