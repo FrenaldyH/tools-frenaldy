@@ -89,4 +89,4 @@ VS Code: `Ctrl+K Ctrl+T` → `Catppuccin Frappé`.
 
 ---
 
-← `grid-overview.md` · → `protege.md`
+← `grid-overview.md` · → `panel-pintas.md`

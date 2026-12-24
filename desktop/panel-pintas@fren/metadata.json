@@ -1,0 +1,7 @@
+{
+  "uuid": "panel-pintas@fren",
+  "name": "Panel Pintas",
+  "description": "Panel buttons for Google Calendar (web app) and open Notion tasks.",
+  "shell-version": ["50"],
+  "version": 1
+}

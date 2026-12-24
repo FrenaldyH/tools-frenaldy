@@ -1,0 +1,219 @@
+import Clutter from 'gi://Clutter';
+import Gio from 'gi://Gio';
+import GLib from 'gi://GLib';
+import GObject from 'gi://GObject';
+import Secret from 'gi://Secret';
+import Shell from 'gi://Shell';
+import St from 'gi://St';
+
+import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
+import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
+import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
+
+import {Notion} from './notion.js';
+
+// Google Calendar web app installed from Brave
+const CALENDAR_APP = 'brave-kjbdgfilnfhdoflbpgamdcdgpehopbep-Default.desktop';
+const MAX_ROWS = 15;
+const REFRESH_SECONDS = 300;
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+
+// Attributes used by `secret-tool store ... service notion-panel`
+const TOKEN_SCHEMA = new Secret.Schema('org.freedesktop.Secret.Generic', Secret.SchemaFlags.NONE,
+    {service: Secret.SchemaAttributeType.STRING});
+
+function readToken() {
+    return new Promise(resolve => {
+        Secret.password_lookup(TOKEN_SCHEMA, {service: 'notion-panel'}, null, (_, result) => {
+            try {
+                resolve(Secret.password_lookup_finish(result));
+            } catch (e) {
+                logError(e, 'panel-pintas: keyring');
+                resolve(null);
+            }
+        });
+    });
+}
+
+// Panel icon that opens (or focuses) the calendar web app
+function calendarButton() {
+    const button = new PanelMenu.Button(0.5, 'Google Calendar', true);
+    button.add_child(new St.Icon({icon_name: 'x-office-calendar-symbolic', style_class: 'system-status-icon'}));
+    const click = new Clutter.ClickGesture();
+    click.connect('recognize', () => {
+        const app = Shell.AppSystem.get_default().lookup_app(CALENDAR_APP);
+        if (app)
+            app.activate();
+        else
+            Main.notify('Panel Pintas', 'Aplikasi Google Calendar tidak ditemukan');
+    });
+    button.add_action(click);
+    return button;
+}
+
+const TasksButton = GObject.registerClass(
+class TasksButton extends PanelMenu.Button {
+    _init() {
+        super._init(0.5, 'Tugas Notion');
+        this._client = null;
+        this._target = null; // database that receives new tasks
+        this._loadedAt = 0;
+        this._alive = true;
+
+        const box = new St.BoxLayout();
+        box.add_child(new St.Icon({icon_name: 'object-select-symbolic', style_class: 'system-status-icon'}));
+        this._count = new St.Label({text: '…', y_align: Clutter.ActorAlign.CENTER});
+        box.add_child(this._count);
+        this.add_child(box);
+
+        this._list = new PopupMenu.PopupMenuSection();
+        this.menu.addMenuItem(this._list);
+        this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
+
+        const row = new PopupMenu.PopupBaseMenuItem({reactive: false, can_focus: false});
+        this._entry = new St.Entry({hint_text: 'Tambah tugas…', can_focus: true, x_expand: true});
+        this._entry.clutter_text.connect('activate', () => this._add());
+        row.add_child(this._entry);
+        this.menu.addMenuItem(row);
+        this.menu.addAction('Segarkan', () => this.refresh());
+        this.menu.addAction('Buka Notion', () =>
+            Gio.AppInfo.launch_default_for_uri('https://www.notion.so', null));
+
+        // Refresh on open, but not more than once a minute
+        this.menu.connect('open-state-changed', (_, open) => {
+            if (open && GLib.get_monotonic_time() - this._loadedAt > 60e6)
+                this.refresh();
+        });
+        this._timer = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, REFRESH_SECONDS, () => {
+            this.refresh();
+            return GLib.SOURCE_CONTINUE;
+        });
+        this.refresh();
+    }
+
+    // Kept as a method so tests can swap in a fake server
+    async _makeClient() {
+        const token = await readToken();
+        return token ? new Notion(token) : null;
+    }
+
+    _message(text) {
+        this._list.addMenuItem(new PopupMenu.PopupMenuItem(text, {reactive: false}));
+    }
+
+    async refresh() {
+        try {
+            this._client ??= await this._makeClient();
+            if (!this._alive)
+                return;
+            this._list.removeAll();
+            if (!this._client) {
+                this._count.text = '?';
+                this._message('Token Notion belum dipasang (jalankan: tools panel-pintas)');
+                return;
+            }
+            const sources = await this._client.sources();
+            const tasks = await this._client.openTasks(sources);
+            if (!this._alive)
+                return;
+            this._loadedAt = GLib.get_monotonic_time();
+            this._list.removeAll();
+            this._target = sources.find(s => s.name === 'Tugas') ?? sources[0] ?? null;
+            this._entry.hint_text = this._target ? `Tambah ke ${this._target.name}…` : 'Tambah tugas…';
+            this._count.text = `${tasks.length}`;
+            if (!this._target)
+                this._message('Belum ada database yang dibagikan ke integrasi');
+            else if (!tasks.length)
+                this._message('Tidak ada tugas terbuka');
+            tasks.slice(0, MAX_ROWS).forEach(task => this._addRow(task));
+            if (tasks.length > MAX_ROWS)
+                this._message(`${tasks.length - MAX_ROWS} lagi ada di Notion`);
+        } catch (e) {
+            this._fail(e);
+        }
+    }
+
+    _fail(error) {
+        logError(error, 'panel-pintas');
+        if (!this._alive)
+            return;
+        // Drop the client so a replaced token is picked up on the next try
+        this._client?.destroy();
+        this._client = null;
+        this._loadedAt = 0;
+        this._count.text = '!';
+        this._list.removeAll();
+        this._message(error.message);
+    }
+
+    // One task: click to tick it, click again to undo
+    _addRow(task) {
+        const item = new PopupMenu.PopupMenuItem('');
+        item.label.x_expand = true;
+        const due = new St.Label({y_align: Clutter.ActorAlign.CENTER});
+        if (task.due) {
+            const [, month, day] = task.due.split('-').map(Number);
+            due.text = `${day} ${MONTHS[month - 1]}`;
+            const today = GLib.DateTime.new_now_local().format('%Y-%m-%d');
+            due.style = task.due < today ? 'color: #e46876;' : 'color: #a6a69c;';
+        }
+        item.add_child(due);
+
+        let done = false;
+        const paint = () => (item.label.text = `${done ? '☑' : '☐'}  ${task.title}`);
+        paint();
+        // Replacing activate() keeps the menu open after a click
+        item.activate = async () => {
+            item.reactive = false;
+            try {
+                await this._client.setStatus(task, done ? task.status : task.source.done[0]);
+                done = !done;
+                if (this._alive) {
+                    paint();
+                    this._count.text = `${Number(this._count.text) + (done ? -1 : 1)}`;
+                    item.reactive = true;
+                }
+            } catch (e) {
+                this._fail(e);
+            }
+        };
+        this._list.addMenuItem(item);
+    }
+
+    async _add() {
+        const title = this._entry.text.trim();
+        if (!title || !this._target)
+            return;
+        this._entry.text = '';
+        try {
+            await this._client.add(this._target, title);
+            await this.refresh();
+        } catch (e) {
+            this._entry.text = title;
+            this._fail(e);
+        }
+    }
+
+    destroy() {
+        this._alive = false;
+        GLib.source_remove(this._timer);
+        this._client?.destroy();
+        super.destroy();
+    }
+});
+
+export default class PanelPintasExtension extends Extension {
+    enable() {
+        this._calendar = calendarButton();
+        this._tasks = new TasksButton();
+        Main.panel.addToStatusArea(`${this.uuid}-calendar`, this._calendar);
+        Main.panel.addToStatusArea(`${this.uuid}-tasks`, this._tasks);
+    }
+
+    disable() {
+        this._tasks.destroy();
+        this._calendar.destroy();
+        this._tasks = this._calendar = null;
+    }
+}
