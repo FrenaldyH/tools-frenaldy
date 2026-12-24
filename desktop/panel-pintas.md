@@ -23,9 +23,9 @@ Tenggat yang sudah lewat berwarna merah. Tampil paling banyak 15 tugas, urut ten
 
 ## 2. Memasang token (sekali saja)
 
-1. Buka <https://www.notion.so/profile/integrations> → **New integration** → tipe *Internal*.
-2. Capabilities: **Read content**, **Update content**, **Insert content**, dan **Read user information without email**.
-3. Salin *Internal Integration Secret*.
+1. Buka <https://www.notion.so/profile/integrations> (*Developer connections*) → **New connection**. Nama `panel-pintas`, metode **API token** (bukan OAuth).
+2. Di pengaturan koneksi, Capabilities: **Read content**, **Update content**, **Insert content**, dan **Read user information without email**.
+3. Salin token API-nya.
 4. `python3 ~/Tools/desktop/panel-pintas@fren/simpan-token.py`, tempel, Enter.
 5. Di Notion, buka database **Tugas** → `•••` → **Connections** → tambahkan integrasi tadi.
 
