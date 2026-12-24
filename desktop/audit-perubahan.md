@@ -41,6 +41,7 @@ Pesannya `perform_next_unlock: assertion failed`: beberapa program meminta kunci
 | `~/.ssh/dptsi/config` (22 Des) | alias `dptsi-<akun>[-ts]` | alias lama per GPU dan `vpn-up.sh` dihapus |
 | `~/Pictures/Kanagawa/` | 7 lukisan + versi berbingkai | hapus foldernya |
 | `~/.local/share/gnome-shell/extensions/` | symlink `grid-overview@fren`, `panel-pintas@fren` | hapus symlink-nya |
+| `~/.local/share/applications/id.fren.Tugas.desktop` | aplikasi Tugas (Notion mini) | hapus berkasnya |
 | `~/.vscode/extensions/` | `qufiwefefwoyn.kanagawa` | `code --uninstall-extension qufiwefefwoyn.kanagawa` |
 
 Peacock juga menulis `.vscode/settings.json` sendiri di setiap proyek yang dibuka. Empat yang sudah ada diganti ke warna redup (24 Des): `DPTSI-2026`, `abmas-sementara`,

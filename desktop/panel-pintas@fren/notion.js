@@ -18,7 +18,7 @@ function describe(source) {
     const dates = props.filter(([, p]) => p.type === 'date').map(([n]) => n);
     const due = dates.find(n => /^(due|deadline)$/i.test(n)) ?? dates.find(n => !/done/i.test(n));
     const done = states.filter(o => complete.option_ids.includes(o.id)).map(o => o.name);
-    const options = p => p.select.options.map(({name, color}) => ({name, color}));
+    const options = list => list.map(({name, color}) => ({name, color}));
     const priority = props.find(([n, p]) => p.type === 'select' && /^(priority|prioritas)$/i.test(n));
     const assignee = props.find(([n, p]) => p.type === 'people' && n === 'Assignee');
     return {
@@ -26,11 +26,12 @@ function describe(source) {
         name: plain(source.title),
         title: title[0],
         status: status[0],
-        states: states.map(({name, color}) => ({name, color})),
+        states: options(states),
         priority: priority?.[0],
-        priorities: priority ? options(priority[1]) : [],
-        // Shown as plain text, for example Role and Task type
-        tags: props.filter(([, p]) => p.type === 'multi_select').map(([n]) => n),
+        priorities: priority ? options(priority[1].select.options) : [],
+        // Multi-select columns, for example Role and Task type
+        tags: props.filter(([, p]) => p.type === 'multi_select')
+            .map(([name, p]) => ({name, options: options(p.multi_select.options)})),
         due,
         doneDate: dates.find(n => /^done date$/i.test(n)),
         assignee: assignee?.[0],
@@ -82,26 +83,46 @@ export class Notion {
         return data.results.map(describe).filter(Boolean);
     }
 
-    // Open tasks of all sources, earliest due date first, undated last
-    async openTasks(sources) {
+    // Read the tasks of all sources that match a filter made per source
+    async _tasks(sources, makeFilter) {
         const lists = await Promise.all(sources.map(async source => {
-            // ponytail: first 100 open tasks per database; add paging if that is ever hit
-            const data = await this._call('POST', `/v1/data_sources/${source.id}/query`, {
-                filter: {and: source.done.map(name => ({property: source.status, status: {does_not_equal: name}}))},
-                page_size: 100,
+            // ponytail: first 100 tasks per database; add paging if that is ever hit
+            const data = await this._call('POST', `/v1/data_sources/${source.id}/query`,
+                {filter: makeFilter(source), page_size: 100});
+            return data.results.map(({id, properties}) => {
+                const date = properties[source.due]?.date ?? null;
+                return {
+                    id,
+                    source,
+                    title: plain(properties[source.title].title),
+                    status: properties[source.status].status?.name,
+                    priority: properties[source.priority]?.select?.name ?? null,
+                    date,
+                    due: date?.start?.slice(0, 10) ?? null,
+                    tags: Object.fromEntries(source.tags.map(({name}) => [name, properties[name].multi_select.map(o => o.name)])),
+                };
             });
-            return data.results.map(page => ({
-                id: page.id,
-                title: plain(page.properties[source.title].title) || '(tanpa judul)',
-                status: page.properties[source.status].status?.name,
-                priority: page.properties[source.priority]?.select?.name ?? null,
-                tags: source.tags.map(name => ({name, values: page.properties[name].multi_select.map(o => o.name)}))
-                    .filter(tag => tag.values.length),
-                due: page.properties[source.due]?.date?.start?.slice(0, 10) ?? null,
-                source,
-            }));
         }));
-        return lists.flat().sort((a, b) => (a.due ?? '9999').localeCompare(b.due ?? '9999'));
+        return lists.flat();
+    }
+
+    // Open tasks, earliest due date first, undated last
+    async openTasks(sources) {
+        const tasks = await this._tasks(sources, source =>
+            ({and: source.done.map(name => ({property: source.status, status: {does_not_equal: name}}))}));
+        return tasks.sort((a, b) => (a.due ?? '9999').localeCompare(b.due ?? '9999'));
+    }
+
+    // Tasks finished (or cancelled) and touched in the past week
+    recentlyDone(sources) {
+        return this._tasks(sources, source => ({and: [
+            {or: source.done.map(name => ({property: source.status, status: {equals: name}}))},
+            {timestamp: 'last_edited_time', last_edited_time: {past_week: {}}},
+        ]}));
+    }
+
+    _update(task, properties) {
+        return this._call('PATCH', `/v1/pages/${task.id}`, {properties});
     }
 
     // Change the status; "Done Date" follows it where the database has one
@@ -112,12 +133,54 @@ export class Notion {
             const today = GLib.DateTime.new_now_local().format('%Y-%m-%d');
             properties[doneDate] = {date: name === finish ? {start: today} : null};
         }
-        return this._call('PATCH', `/v1/pages/${task.id}`, {properties});
+        return this._update(task, properties);
     }
 
+    // name = null clears it
     setPriority(task, name) {
-        return this._call('PATCH', `/v1/pages/${task.id}`,
-            {properties: {[task.source.priority]: {select: {name}}}});
+        return this._update(task, {[task.source.priority]: {select: name ? {name} : null}});
+    }
+
+    setTitle(task, title) {
+        return this._update(task, {[task.source.title]: {title: [{text: {content: title}}]}});
+    }
+
+    setTags(task, column, names) {
+        return this._update(task, {[column]: {multi_select: names.map(name => ({name}))}});
+    }
+
+    // day = 'YYYY-MM-DD' or null. Keeps a time of day, and an end date that still makes sense.
+    async setDue(task, day) {
+        const old = task.date;
+        const date = day && {
+            start: day + (old?.start?.slice(10) ?? ''),
+            end: old?.end && old.end.slice(0, 10) >= day ? old.end : null,
+        };
+        await this._update(task, {[task.source.due]: {date}});
+        return date;
+    }
+
+    // Page content as simple lines; anything that is not text keeps only its type
+    async notes(task) {
+        const data = await this._call('GET', `/v1/blocks/${task.id}/children?page_size=100`);
+        return data.results.map(block => ({
+            id: block.id,
+            type: block.type,
+            text: block[block.type]?.rich_text ? plain(block[block.type].rich_text) : null,
+            checked: block.to_do?.checked,
+            nested: block.has_children,
+        }));
+    }
+
+    addNote(task, text) {
+        // Notion accepts at most 2000 characters per piece of text
+        const pieces = text.match(/[\s\S]{1,2000}/g).map(content => ({text: {content}}));
+        return this._call('PATCH', `/v1/blocks/${task.id}/children`,
+            {children: [{type: 'paragraph', paragraph: {rich_text: pieces}}]});
+    }
+
+    setChecked(note, checked) {
+        return this._call('PATCH', `/v1/blocks/${note.id}`, {to_do: {checked}});
     }
 
     // The only person in the workspace, so new tasks show up in "My tasks"

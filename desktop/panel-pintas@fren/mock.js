@@ -9,12 +9,21 @@ export function startMock() {
         'Done Date': {date: null},
         Priority: {select: null},
         Role: {multi_select: ds === 'college' ? [{name: 'Asdos'}] : []},
+        'Task type': {multi_select: []},
         Deadline: {date: due ? {start: due} : null},
     }});
     const pages = [
         page('p1', 'college', 'Baca materi rate limit', 'In progress', '2026-12-25'),
         page('p2', 'college', 'Isi logbook', 'Not started', '2026-12-20'),
         page('p3', 'life', 'Tanpa tanggal', 'Not started', null),
+        page('p4', 'college', 'Sudah lewat', 'Done', '2026-12-22'),
+    ];
+    const rich = text => ({rich_text: [{plain_text: text}]});
+    const blocks = [
+        {id: 'b1', type: 'heading_2', heading_2: rich('Catatan rapat')},
+        {id: 'b2', type: 'paragraph', paragraph: rich('Bahas kuota per layanan.')},
+        {id: 'b3', type: 'to_do', to_do: {...rich('Kirim rekap'), checked: false}},
+        {id: 'b4', type: 'table', table: {}, has_children: true},
     ];
     const option = (id, name, color = 'default') => ({id, name, color});
     const source = (id, name, cancel) => ({id, title: [{plain_text: name}], properties: {
@@ -25,7 +34,8 @@ export function startMock() {
         }},
         'Done Date': {type: 'date'},
         Priority: {type: 'select', select: {options: [option('1', 'High', 'red'), option('2', 'Medium', 'yellow'), option('3', 'Low', 'green')]}},
-        Role: {type: 'multi_select'},
+        Role: {type: 'multi_select', multi_select: {options: [option('r1', 'Asdos', 'green'), option('r2', 'Aslab', 'blue'), option('r3', 'HMTC', 'pink')]}},
+        'Task type': {type: 'multi_select', multi_select: {options: [option('t1', 'Meeting', 'blue'), option('t2', 'Revisi', 'purple')]}},
         Deadline: {type: 'date'},
         Assignee: {type: 'people'},
     }});
@@ -42,12 +52,24 @@ export function startMock() {
                 {id: 'notes', title: [], properties: {Name: {type: 'title'}}}]};
         } else if (path.startsWith('/v1/data_sources/')) {
             const ds = path.split('/')[3];
-            reply = {results: pages.filter(p => p.ds === ds && p.properties.Status.status.name !== 'Done')};
+            // The open-tasks filter excludes finished states, the other one asks for them
+            const open = Boolean(body.filter.and[0].status);
+            const finished = p => ['Done', 'Cancel', 'Cenceled'].includes(p.properties.Status.status.name);
+            reply = {results: pages.filter(p => p.ds === ds && finished(p) !== open)};
+        } else if (path.startsWith('/v1/blocks/')) {
+            if (method === 'GET')
+                reply = {results: path.includes('/p1/') ? blocks : []};
+            else if (body.children)
+                blocks.push(...body.children.map((c, i) => ({id: `n${blocks.length + i}`, type: 'paragraph',
+                    paragraph: rich(c.paragraph.rich_text.map(r => r.text.content).join(''))})));
+            else
+                Object.assign(blocks.find(b => path.endsWith(b.id)).to_do, body.to_do);
         } else if (path === '/v1/users') {
             reply = {results: [{id: 'me', type: 'person'}, {id: 'bot', type: 'bot'}]};
         } else if (method === 'PATCH') {
             const target = pages.find(p => path === `/v1/pages/${p.id}`);
-            Object.assign(target.properties, body.properties);
+            for (const [name, value] of Object.entries(body.properties))
+                target.properties[name] = value.title ? {title: value.title.map(p => ({plain_text: p.text.content}))} : value;
         } else if (path === '/v1/pages') {
             pages.push(page(`p${pages.length + 1}`, body.parent.data_source_id,
                 body.properties['Task name'].title[0].text.content, 'Not started', null));
@@ -57,5 +79,5 @@ export function startMock() {
     });
     server.listen_local(0, Soup.ServerListenOptions.IPV4_ONLY);
     const base = `http://127.0.0.1:${server.get_uris()[0].get_port()}`;
-    return {base, log, pages, server};
+    return {base, log, pages, blocks, server};
 }
