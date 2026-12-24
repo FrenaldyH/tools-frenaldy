@@ -2,7 +2,6 @@ import Clutter from 'gi://Clutter';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import GObject from 'gi://GObject';
-import Secret from 'gi://Secret';
 import Shell from 'gi://Shell';
 import St from 'gi://St';
 
@@ -17,27 +16,31 @@ import {Notion} from './notion.js';
 const CALENDAR_APP = 'brave-kjbdgfilnfhdoflbpgamdcdgpehopbep-Default.desktop';
 const MAX_ROWS = 15;
 const REFRESH_SECONDS = 300;
+const LOCKED_RETRY_SECONDS = 20;
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
 
-// Attributes used by `secret-tool store ... service notion-panel`
 // Marker color per database, matching their icons in Notion
 const COLORS = {College: '#d27e99', Life: '#98bb6c'};
 const colorOf = source => COLORS[source.name] ?? '#7e9cd8';
 
-const TOKEN_SCHEMA = new Secret.Schema('org.freedesktop.Secret.Generic', Secret.SchemaFlags.NONE,
-    {service: Secret.SchemaAttributeType.STRING});
-
-function readToken() {
-    return new Promise(resolve => {
-        Secret.password_lookup(TOKEN_SCHEMA, {service: 'notion-panel'}, null, (_, result) => {
+// Ask the token.js helper. The keyring must never be touched from this process,
+// see the note in token.js. `timeout` guarantees that this always returns.
+async function readToken(helper, unlock) {
+    const argv = ['timeout', unlock ? '120' : '10', 'gjs', '-m', helper];
+    if (unlock)
+        argv.push('--unlock');
+    const process = Gio.Subprocess.new(argv, Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_SILENCE);
+    const output = await new Promise((resolve, reject) => {
+        process.communicate_utf8_async(null, null, (_, result) => {
             try {
-                resolve(Secret.password_lookup_finish(result));
+                resolve(process.communicate_utf8_finish(result)[1].trim());
             } catch (e) {
-                logError(e, 'panel-pintas: keyring');
-                resolve(null);
+                reject(e);
             }
         });
     });
+    const code = process.get_if_exited() ? process.get_exit_status() : -1;
+    return {token: code === 0 ? output : null, missing: code === 2};
 }
 
 // Panel icon that opens (or focuses) the calendar web app
@@ -58,8 +61,11 @@ function calendarButton() {
 
 const TasksButton = GObject.registerClass(
 class TasksButton extends PanelMenu.Button {
-    _init() {
+    _init(helper) {
         super._init(0.5, 'Tugas Notion');
+        this._helper = helper; // path of token.js
+        this._busy = false;
+        this._retry = 0;
         this._client = null;
         this._sources = [];
         this._target = null; // database that receives new tasks
@@ -104,10 +110,30 @@ class TasksButton extends PanelMenu.Button {
         this.refresh();
     }
 
-    // Kept as a method so tests can swap in a fake server
-    async _makeClient() {
-        const token = await readToken();
-        return token ? new Notion(token) : null;
+    // Kept as a method so tests can swap in a fake server.
+    // Returns null (and explains itself in the menu) when there is no token yet.
+    async _makeClient(unlock) {
+        const {token, missing} = await readToken(this._helper, unlock);
+        if (token)
+            return new Notion(token);
+        if (!this._alive)
+            return null;
+        this._list.removeAll();
+        if (missing) {
+            this._count.text = '?';
+            this._message('Token Notion belum dipasang (jalankan: tools panel-pintas)');
+        } else {
+            this._count.text = '🔒';
+            this._message('Keyring masih terkunci');
+            this._list.addAction('Buka kunci…', () => this.refresh(true));
+            // Another app usually unlocks it soon after login, so look again shortly
+            this._retry ||= GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, LOCKED_RETRY_SECONDS, () => {
+                this._retry = 0;
+                this.refresh();
+                return GLib.SOURCE_REMOVE;
+            });
+        }
+        return null;
     }
 
     _message(text) {
@@ -124,17 +150,14 @@ class TasksButton extends PanelMenu.Button {
         }
     }
 
-    async refresh() {
+    async refresh(unlock = false) {
+        if (this._busy)
+            return;
+        this._busy = true;
         try {
-            this._client ??= await this._makeClient();
-            if (!this._alive)
+            this._client ??= await this._makeClient(unlock);
+            if (!this._alive || !this._client)
                 return;
-            this._list.removeAll();
-            if (!this._client) {
-                this._count.text = '?';
-                this._message('Token Notion belum dipasang (jalankan: tools panel-pintas)');
-                return;
-            }
             const sources = await this._client.sources();
             const tasks = await this._client.openTasks(sources);
             if (!this._alive)
@@ -155,6 +178,8 @@ class TasksButton extends PanelMenu.Button {
                 this._message(`${tasks.length - MAX_ROWS} lagi ada di Notion`);
         } catch (e) {
             this._fail(e);
+        } finally {
+            this._busy = false;
         }
     }
 
@@ -225,6 +250,8 @@ class TasksButton extends PanelMenu.Button {
     destroy() {
         this._alive = false;
         GLib.source_remove(this._timer);
+        if (this._retry)
+            GLib.source_remove(this._retry);
         this._client?.destroy();
         super.destroy();
     }
@@ -233,7 +260,7 @@ class TasksButton extends PanelMenu.Button {
 export default class PanelPintasExtension extends Extension {
     enable() {
         this._calendar = calendarButton();
-        this._tasks = new TasksButton();
+        this._tasks = new TasksButton(`${this.path}/token.js`);
         Main.panel.addToStatusArea(`${this.uuid}-calendar`, this._calendar);
         Main.panel.addToStatusArea(`${this.uuid}-tasks`, this._tasks);
     }

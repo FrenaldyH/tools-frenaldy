@@ -32,4 +32,4 @@ Acara diberi awalan `[Kuliah]`, `[Asdos]`, `[Intern]`, `[Coding]`, dsb.
 
 ---
 
-← `panel-pintas.md` · → `protege.md`
+← `panel-pintas.md` · → `audit-perubahan.md`
