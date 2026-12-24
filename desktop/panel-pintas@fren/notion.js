@@ -15,16 +15,21 @@ function describe(source) {
         return null;
     const {options, groups} = status[1].status;
     const complete = groups.find(g => g.name === 'Complete') ?? groups.at(-1);
-    const due = props.find(([n, p]) => p.type === 'date' && n === 'Due') ?? props.find(([, p]) => p.type === 'date');
+    const dates = props.filter(([, p]) => p.type === 'date').map(([n]) => n);
+    const due = dates.find(n => /^(due|deadline)$/i.test(n)) ?? dates.find(n => !/done/i.test(n));
+    const done = options.filter(o => complete.option_ids.includes(o.id)).map(o => o.name);
     const assignee = props.find(([n, p]) => p.type === 'people' && n === 'Assignee');
     return {
         id: source.id,
         name: plain(source.title),
         title: title[0],
         status: status[0],
-        due: due?.[0],
+        due,
+        doneDate: dates.find(n => /^done date$/i.test(n)),
         assignee: assignee?.[0],
-        done: options.filter(o => complete.option_ids.includes(o.id)).map(o => o.name),
+        done,
+        // The "complete" group may start with a cancel option, so pick "Done" by name
+        finish: done.find(n => /^done$/i.test(n)) ?? done.at(-1),
     };
 }
 
@@ -89,9 +94,15 @@ export class Notion {
         return lists.flat().sort((a, b) => (a.due ?? '9999').localeCompare(b.due ?? '9999'));
     }
 
-    setStatus(task, name) {
-        return this._call('PATCH', `/v1/pages/${task.id}`,
-            {properties: {[task.source.status]: {status: {name}}}});
+    // Tick a task (or undo it); also fills "Done Date" where the database has one
+    setDone(task, done) {
+        const {status, finish, doneDate} = task.source;
+        const properties = {[status]: {status: {name: done ? finish : task.status}}};
+        if (doneDate) {
+            const today = GLib.DateTime.new_now_local().format('%Y-%m-%d');
+            properties[doneDate] = {date: done ? {start: today} : null};
+        }
+        return this._call('PATCH', `/v1/pages/${task.id}`, {properties});
     }
 
     // The only person in the workspace, so new tasks show up in "My tasks"

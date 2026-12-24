@@ -20,6 +20,10 @@ const REFRESH_SECONDS = 300;
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
 
 // Attributes used by `secret-tool store ... service notion-panel`
+// Marker color per database, matching their icons in Notion
+const COLORS = {College: '#d27e99', Life: '#98bb6c'};
+const colorOf = source => COLORS[source.name] ?? '#7e9cd8';
+
 const TOKEN_SCHEMA = new Secret.Schema('org.freedesktop.Secret.Generic', Secret.SchemaFlags.NONE,
     {service: Secret.SchemaAttributeType.STRING});
 
@@ -57,6 +61,7 @@ class TasksButton extends PanelMenu.Button {
     _init() {
         super._init(0.5, 'Tugas Notion');
         this._client = null;
+        this._sources = [];
         this._target = null; // database that receives new tasks
         this._loadedAt = 0;
         this._alive = true;
@@ -75,6 +80,13 @@ class TasksButton extends PanelMenu.Button {
         this._entry = new St.Entry({hint_text: 'Tambah tugas…', can_focus: true, x_expand: true});
         this._entry.clutter_text.connect('activate', () => this._add());
         row.add_child(this._entry);
+        // Click to choose which database receives the new task
+        this._picker = new St.Button({style_class: 'button', can_focus: true, visible: false});
+        this._picker.connect('clicked', () => {
+            const next = this._sources.indexOf(this._target) + 1;
+            this._setTarget(this._sources[next % this._sources.length]);
+        });
+        row.add_child(this._picker);
         this.menu.addMenuItem(row);
         this.menu.addAction('Segarkan', () => this.refresh());
         this.menu.addAction('Buka Notion', () =>
@@ -102,6 +114,16 @@ class TasksButton extends PanelMenu.Button {
         this._list.addMenuItem(new PopupMenu.PopupMenuItem(text, {reactive: false}));
     }
 
+    _setTarget(source) {
+        this._target = source ?? null;
+        this._entry.hint_text = source ? `Tambah ke ${source.name}…` : 'Tambah tugas…';
+        this._picker.visible = this._sources.length > 1;
+        if (source) {
+            this._picker.label = source.name;
+            this._picker.style = `color: ${colorOf(source)};`;
+        }
+    }
+
     async refresh() {
         try {
             this._client ??= await this._makeClient();
@@ -119,8 +141,10 @@ class TasksButton extends PanelMenu.Button {
                 return;
             this._loadedAt = GLib.get_monotonic_time();
             this._list.removeAll();
-            this._target = sources.find(s => s.name === 'Tugas') ?? sources[0] ?? null;
-            this._entry.hint_text = this._target ? `Tambah ke ${this._target.name}…` : 'Tambah tugas…';
+            sources.sort((a, b) => a.name.localeCompare(b.name));
+            const chosen = this._target?.id;
+            this._sources = sources;
+            this._setTarget(sources.find(s => s.id === chosen) ?? sources[0]);
             this._count.text = `${tasks.length}`;
             if (!this._target)
                 this._message('Belum ada database yang dibagikan ke integrasi');
@@ -151,6 +175,9 @@ class TasksButton extends PanelMenu.Button {
     _addRow(task) {
         const item = new PopupMenu.PopupMenuItem('');
         item.label.x_expand = true;
+        item.insert_child_at_index(new St.Label({
+            text: '●', style: `color: ${colorOf(task.source)};`, y_align: Clutter.ActorAlign.CENTER,
+        }), 1);
         const due = new St.Label({y_align: Clutter.ActorAlign.CENTER});
         if (task.due) {
             const [, month, day] = task.due.split('-').map(Number);
@@ -167,7 +194,7 @@ class TasksButton extends PanelMenu.Button {
         item.activate = async () => {
             item.reactive = false;
             try {
-                await this._client.setStatus(task, done ? task.status : task.source.done[0]);
+                await this._client.setDone(task, !done);
                 done = !done;
                 if (this._alive) {
                     paint();
