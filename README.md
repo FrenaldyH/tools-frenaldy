@@ -60,7 +60,7 @@ Aplikasi GUI & desktop environment.
 | [shortcut](desktop/shortcut.md) | Daftar shortcut keyboard GNOME: jendela, workspace, tiling, dock, layar, shortcut global app |
 | [grid-overview](desktop/grid-overview.md) | Ekstensi buatan sendiri: grid rapi di tampilan `Super`, `Super+G` menata jendela asli |
 | [kanagawa](desktop/kanagawa.md) | Tema tampilan: wallpaper lukisan Jepang, warna biru, dan cara menggantinya |
-| [panel-pintas](desktop/panel-pintas.md) | Tombol Google Calendar dan jendela Tugas (Notion mini) di panel, buatan sendiri |
+| [panel-pintas](desktop/panel-pintas.md) | Tombol Google Calendar dan popup Tugas (Notion mini) di panel, buatan sendiri |
 | [google-calendar](desktop/google-calendar.md) | Sinkron Google Calendar ke GNOME dan aplikasi webnya |
 | [audit-perubahan](desktop/audit-perubahan.md) | Daftar perubahan laptop 22–24 Des 2026: letak, nilai lama, cara batal |
 | [protege](desktop/protege.md) | Editor ontologi OWL + reasoner & SPARQL (kuliah RSBP) |

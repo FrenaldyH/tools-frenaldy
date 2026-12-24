@@ -30,7 +30,7 @@ Shortcut terminal, editor, dan shell **tidak disalin ke sini**; lihat bagian 8.
 | Pindahkan / ubah ukuran dengan keyboard | `Alt+F7` / `Alt+F8` | bawaan |
 | Tampilkan desktop | `Super+D`, `Ctrl+Alt+D`, `Ctrl+Super+D` | bawaan |
 | Jalankan perintah | `Alt+F2` | bawaan |
-| Buka / sembunyikan jendela Tugas | `Super+T` | [panel-pintas](panel-pintas.md) (buatan sendiri) |
+| Buka / sembunyikan popup Tugas | `Super+T` | [panel-pintas](panel-pintas.md) (buatan sendiri) |
 | Lompat ke workspace 1–12 | `Super+F1` … `Super+F12` | diubah |
 | Bawa jendela ke workspace 1–12 | `Super+Shift+F1` … `Super+Shift+F12` | diubah |
 | Pindah workspace kiri / kanan | `Super+PageUp` / `Super+PageDown`, `Super+Alt+←/→`, `Ctrl+Alt+←/→` | bawaan |

@@ -1,4 +1,5 @@
-// The Tugas window: grouped task list on the left, the opened task on the right.
+// The Tugas window: a grouped task list; an opened task slides in over it.
+// Small on purpose, because popup.js shows it as a popup under the panel button.
 import Adw from 'gi://Adw?version=1';
 import Gdk from 'gi://Gdk?version=4.0';
 import Gio from 'gi://Gio';
@@ -58,7 +59,7 @@ export const TasksWindow = GObject.registerClass(
 class TasksWindow extends Adw.ApplicationWindow {
     // connect(unlock) resolves to {client}, {missing} or {locked}
     constructor(application, connect) {
-        super({application, title: 'Tugas', default_width: 940, default_height: 620, width_request: 360, height_request: 400});
+        super({application, title: 'Tugas', default_width: 460, default_height: 640, width_request: 360, height_request: 400});
         this._connect = connect;
         this._client = null;
         this._sources = [];
@@ -76,7 +77,7 @@ class TasksWindow extends Adw.ApplicationWindow {
         this._stack = new Gtk.Stack({transition_type: Gtk.StackTransitionType.CROSSFADE});
         this._statusPage = new Adw.StatusPage();
         const statusView = new Adw.ToolbarView({content: this._statusPage});
-        statusView.add_top_bar(new Adw.HeaderBar());
+        statusView.add_top_bar(new Adw.HeaderBar({show_end_title_buttons: false}));
         this._stack.add_named(statusView, 'status');
         this._stack.add_named(this._buildMain(), 'main');
         this._toasts = new Adw.ToastOverlay({child: this._stack});
@@ -116,7 +117,15 @@ class TasksWindow extends Adw.ApplicationWindow {
         add('<Control>f', () => (this._search.search_mode_enabled = true));
         add('<Control>r|F5', () => this.refresh());
         add('<Control>w|<Control>q', () => this.close());
+        // First back to the list, then hide
+        add('Escape', () => this._split.show_content && this._split.collapsed ? (this._split.show_content = false) : this._hide());
         this.add_controller(keys);
+    }
+
+    _hide() {
+        // A popup may not minimize itself, so popup.js does it on this signal
+        Gio.DBus.session.emit_signal(null, '/id/fren/Tugas', 'id.fren.Tugas', 'Hide', null);
+        this.minimize(); // used when the extension is off and this is a normal window
     }
 
     // ---------------------------------------------------------------- layout
@@ -139,7 +148,7 @@ class TasksWindow extends Adw.ApplicationWindow {
         const refreshButton = new Gtk.Button({icon_name: 'view-refresh-symbolic', tooltip_text: 'Segarkan (F5)'});
         refreshButton.connect('clicked', () => this.refresh());
 
-        const header = new Adw.HeaderBar({title_widget: this._tabs});
+        const header = new Adw.HeaderBar({title_widget: this._tabs, show_end_title_buttons: false});
         header.pack_start(searchButton);
         header.pack_start(refreshButton);
 
@@ -161,7 +170,7 @@ class TasksWindow extends Adw.ApplicationWindow {
         list.add_bottom_bar(addRow);
 
         this._detail = new Adw.ToolbarView();
-        this._detail.add_top_bar(new Adw.HeaderBar({show_title: false}));
+        this._detail.add_top_bar(new Adw.HeaderBar({show_title: false, show_end_title_buttons: false}));
         this._split = new Adw.NavigationSplitView({
             sidebar: new Adw.NavigationPage({title: 'Tugas', child: list}),
             content: new Adw.NavigationPage({title: 'Tugas', child: this._detail}),
@@ -391,7 +400,8 @@ class TasksWindow extends Adw.ApplicationWindow {
 
     _open(task) {
         this._opened = task;
-        const page = new Gtk.Box({orientation: Gtk.Orientation.VERTICAL, spacing: 14,
+        // The page takes the focus itself, so stray typing never lands in the title
+        const page = new Gtk.Box({orientation: Gtk.Orientation.VERTICAL, spacing: 14, focusable: true,
             margin_start: 20, margin_end: 20, margin_top: 4, margin_bottom: 20});
         this._props = new Gtk.Box({orientation: Gtk.Orientation.VERTICAL, spacing: 12});
         this._notes = new Gtk.Box({orientation: Gtk.Orientation.VERTICAL, spacing: 2});
@@ -408,6 +418,7 @@ class TasksWindow extends Adw.ApplicationWindow {
         this._renderProperties();
         this._loadNotes(task);
         this._split.show_content = true;
+        page.grab_focus();
     }
 
     _renderProperties() {

@@ -1,4 +1,4 @@
-// Two panel buttons: the calendar web app, and the Tugas window with its open-task count.
+// Two panel buttons: the calendar web app, and the Tugas popup with its open-task count.
 // Nothing here talks to Notion or to the keyring: that code runs in other processes,
 // because a mistake inside GNOME Shell takes the whole desktop down (see audit-perubahan.md).
 import Clutter from 'gi://Clutter';
@@ -12,6 +12,8 @@ import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 
+import {AppPopup} from './popup.js';
+
 // Google Calendar web app installed from Brave
 const CALENDAR_APP = 'brave-kjbdgfilnfhdoflbpgamdcdgpehopbep-Default.desktop';
 const TASKS_APP = 'id.fren.Tugas.desktop';
@@ -19,44 +21,40 @@ const REFRESH_SECONDS = 300;
 const LOCKED_RETRY_SECONDS = 20;
 const PROBLEMS = {2: '?', 3: '🔒'}; // exit codes of count.js; anything else shows '!'
 
-// Open an app or bring it to the front; hide it when it already has the focus.
-// Hiding only minimizes, so a half-written note is not lost.
-function toggleApp(name, appId) {
-    const app = Shell.AppSystem.get_default().lookup_app(appId);
-    const window = global.display.focus_window;
-    if (!app)
-        Main.notify('Panel Pintas', `Aplikasi ${name} tidak ditemukan`);
-    else if (window && Shell.WindowTracker.get_default().get_window_app(window) === app)
-        window.minimize();
-    else
-        app.activate();
-}
-
-// Panel icon for one app
-function appButton(name, icon, appId) {
+// Panel icon that runs an action when clicked
+function iconButton(name, icon, action) {
     const button = new PanelMenu.Button(0.5, name, true);
     const box = new St.BoxLayout();
     box.add_child(new St.Icon({icon_name: icon, style_class: 'system-status-icon'}));
     button.add_child(box);
     const click = new Clutter.ClickGesture();
-    click.connect('recognize', () => toggleApp(name, appId));
+    click.connect('recognize', action);
     button.add_action(click);
     button.box = box;
     return button;
 }
 
+function openCalendar() {
+    const app = Shell.AppSystem.get_default().lookup_app(CALENDAR_APP);
+    if (app)
+        app.activate();
+    else
+        Main.notify('Panel Pintas', 'Aplikasi Google Calendar tidak ditemukan');
+}
+
 export default class PanelPintasExtension extends Extension {
     enable() {
-        this._calendar = appButton('Google Calendar', 'x-office-calendar-symbolic', CALENDAR_APP);
-        this._tasks = appButton('Tugas', 'object-select-symbolic', TASKS_APP);
+        this._calendar = iconButton('Google Calendar', 'x-office-calendar-symbolic', openCalendar);
+        this._tasks = iconButton('Tugas', 'object-select-symbolic', () => this._popup.toggle());
         this._count = new St.Label({text: '…', y_align: Clutter.ActorAlign.CENTER});
         this._tasks.box.add_child(this._count);
         Main.panel.addToStatusArea(`${this.uuid}-calendar`, this._calendar);
         Main.panel.addToStatusArea(`${this.uuid}-tasks`, this._tasks);
 
+        this._popup = new AppPopup(this._tasks, TASKS_APP);
         this._settings = this.getSettings();
         Main.wm.addKeybinding('toggle-tasks', this._settings, Meta.KeyBindingFlags.IGNORE_AUTOREPEAT,
-            Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW, () => toggleApp('Tugas', TASKS_APP));
+            Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW, () => this._popup.toggle());
 
         // count.js and the window both write the number to this file
         this._file = Gio.File.new_for_path(`${GLib.get_user_runtime_dir()}/tugas-count`);
@@ -68,13 +66,14 @@ export default class PanelPintasExtension extends Extension {
 
     disable() {
         Main.wm.removeKeybinding('toggle-tasks');
+        this._popup.destroy();
         this._stop.cancel();
         this._monitor.cancel();
         if (this._timer)
             GLib.source_remove(this._timer);
         this._tasks.destroy();
         this._calendar.destroy();
-        this._settings = this._stop = this._monitor = this._file = this._timer = this._tasks = this._calendar = this._count = null;
+        this._popup = this._settings = this._stop = this._monitor = this._file = this._timer = this._tasks = this._calendar = this._count = null;
     }
 
     _showCount() {

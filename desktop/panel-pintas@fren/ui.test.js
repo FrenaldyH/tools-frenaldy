@@ -54,6 +54,7 @@ async function run(win) {
     row('p1').emit('activate');
     await wait(500);
     check(win._opened.id === 'p1' && find(win._notes, Gtk.Label, l => l.label === 'Catatan rapat'), 'halaman dan catatan terbuka');
+    check(!(win.focus_widget instanceof Gtk.Text), 'judul tidak tersorot saat dibuka');
     await shot('jendela');
 
     await press(win._props, 'On hold');
@@ -120,10 +121,11 @@ async function run(win) {
     await press(win._props, 'In progress');
     check(win._opened.status === 'On hold' && find(win._toasts, Gtk.Label, l => /refused|Could not connect/i.test(l.label)), 'gagal kirim: nilai lama kembali, ada pesan');
 
-    win.default_width = 400;
-    win.set_default_size(400, 640);
-    await wait(700);
-    await shot('sempit');
+    await shot('detail');
+    find(win._detail, Gtk.Button, w => w.icon_name === 'go-previous-symbolic')?.emit('clicked');
+    win._split.show_content = false;
+    await wait(500);
+    await shot('daftar');
 }
 
 app.connect('activate', () => {

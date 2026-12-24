@@ -1,6 +1,6 @@
 # panel-pintas
 
-> Dua tombol di panel atas: Google Calendar, dan **Tugas**, jendela kecil bergaya GNOME untuk tugas Notion (database College dan Life).
+> Dua tombol di panel atas: Google Calendar, dan **Tugas**, popup bergaya GNOME untuk tugas Notion (database College dan Life).
 
 GNOME Shell 50.1, libadwaita 1.9, GJS. Sumber: [panel-pintas@fren/](panel-pintas@fren/).
 
@@ -9,12 +9,13 @@ GNOME Shell 50.1, libadwaita 1.9, GJS. Sumber: [panel-pintas@fren/](panel-pintas
 ## 1. Peta konsep
 
 ```
-tombol panel (extension.js) ──klik──► jendela Tugas (app.js, ui.js) ──► notion.js ──► Notion
+tombol panel (extension.js) ──klik──► popup Tugas (app.js, ui.js) ──► notion.js ──► Notion
         ▲                                        │
         └── angka ◄── $XDG_RUNTIME_DIR/tugas-count ◄── count.js, tiap 5 menit
 ```
 
-Tugas adalah jendela aplikasi biasa, bukan popup yang menempel di panel. Tombol panel sengaja hanya menampilkan angka dan membuka jendela. Semua kode Notion dan keyring berjalan di proses lain, supaya
+Tugas adalah aplikasi terpisah, tetapi `popup.js` membuatnya bersikap sebagai popup: menempel di bawah tombolnya, menutup sendiri saat klik di luar,
+dan tidak muncul di `Alt+Tab`, dock, atau overview. Tombol panel sengaja hanya menampilkan angka dan membuka popup. Semua kode Notion dan keyring berjalan di proses lain, supaya
 kesalahannya tidak menjatuhkan GNOME Shell ([audit-perubahan](audit-perubahan.md)).
 
 ---
@@ -23,7 +24,8 @@ kesalahannya tidak menjatuhkan GNOME Shell ([audit-perubahan](audit-perubahan.md
 
 | Saya ingin... | Caranya |
 |---|---|
-| Buka / sembunyikan jendela Tugas | `Super+T`, atau klik `✓ n` di panel. Tekan sekali lagi untuk menyembunyikan; tulisan yang belum disimpan tetap ada |
+| Buka / sembunyikan popup Tugas | `Super+T`, atau klik `✓ n` di panel. Klik di luar juga menutupnya; tulisan yang belum disimpan tetap ada |
+| Kembali ke daftar, lalu sembunyikan | `Esc` |
 | Tutup sepenuhnya | `Ctrl+W` |
 | Tandai selesai / batalkan | kotak centang di daftar; "Urungkan" muncul 6 detik, sesudahnya lewat "Selesai 7 hari terakhir" |
 | Ganti status, prioritas, Role, Task type | buka tugas, klik pilihannya; klik lagi untuk melepas (kecuali status) |
@@ -74,6 +76,7 @@ Database lain ikut tampil bila dibagikan ke koneksi itu **dan** punya properti t
 | Semua ekstensi hilang | GNOME mematikannya setelah crash | `gsettings set org.gnome.shell disable-user-extensions false` |
 | Database tidak muncul | belum dibagikan ke koneksi | bagian 3 langkah 5 |
 | Tugas baru tanpa Assignee | izin *Read user information* belum aktif, atau workspace berisi lebih dari satu orang | aktifkan izinnya |
+| Tugas muncul sebagai jendela biasa | ekstensi mati, jadi `popup.js` tidak berjalan | `gnome-extensions enable panel-pintas@fren` |
 | Error jendela | | jalankan `gjs -m app.js` dari terminal |
 
 Uji: `gjs -m notion.test.js` (klien) dan `gjs -m ui.test.js` (jendela, memakai server tiruan). Token: `gjs -m token.js >/dev/null; echo $?` (0 terbaca, 2 belum ada, 3 terkunci).
