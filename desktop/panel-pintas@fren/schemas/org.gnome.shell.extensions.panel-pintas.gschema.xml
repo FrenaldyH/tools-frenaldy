@@ -5,5 +5,9 @@
       <default>['&lt;Super&gt;t']</default>
       <summary>Show or hide the Tugas window</summary>
     </key>
+    <key name="toggle-calendar" type="as">
+      <default>['&lt;Super&gt;c']</default>
+      <summary>Show or hide the calendar popup</summary>
+    </key>
   </schema>
 </schemalist>

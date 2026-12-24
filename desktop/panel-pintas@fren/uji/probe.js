@@ -94,6 +94,13 @@ async function run() {
     check(opened(state(tasks)), 'Super+T membuka Tugas', state(tasks));
     await click(60, 1000);
     check(state(tasks) === 'sembunyi', 'klik desktop kosong', state(tasks));
+    await press(Clutter.KEY_Super_L, Clutter.KEY_c);
+    check(calendarOpen(state(calendar)), 'Super+C membuka kalender', state(calendar));
+    await press(Clutter.KEY_Super_L, Clutter.KEY_t);
+    check(opened(state(tasks)) && state(calendar) === 'sembunyi', 'Super+T saat kalender terbuka', `${state(tasks)} | ${state(calendar)}`);
+    await press(Clutter.KEY_Super_L, Clutter.KEY_c);
+    await press(Clutter.KEY_Super_L, Clutter.KEY_c);
+    check(state(calendar) === 'sembunyi', 'Super+C lagi menutup kalender', state(calendar));
     await panel(calendarButton);
     const window = calendar._window;
     Main.extensionManager.disableExtension('panel-pintas@fren');

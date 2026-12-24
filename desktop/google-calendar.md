@@ -11,7 +11,7 @@ Tersambung 24 Des 2026 lewat GNOME Online Accounts; aplikasi web dipasang dari B
 | Saya ingin... | Caranya |
 |---|---|
 | Lihat acara hari ini | klik jam di panel atas |
-| Tampilan lengkap dengan warna | ikon kalender di panel, tampil sebagai popup ([panel-pintas](panel-pintas.md)) |
+| Tampilan lengkap dengan warna | `Super+C` atau ikon kalender di panel, tampil sebagai popup ([panel-pintas](panel-pintas.md)) |
 | Atur akun yang tersinkron | `gnome-control-center online-accounts` |
 | Pasang ulang aplikasi web | di Brave: menu → *Save and share* → *Install page as app* |
 

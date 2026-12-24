@@ -24,7 +24,7 @@ kesalahannya tidak menjatuhkan GNOME Shell ([audit-perubahan](audit-perubahan.md
 
 | Saya ingin... | Caranya |
 |---|---|
-| Buka / sembunyikan kalender | klik ikon kalender di panel; tombol minimize di jendelanya juga menyembunyikan |
+| Buka / sembunyikan kalender | `Super+C`, atau klik ikon kalender di panel; tombol minimize di jendelanya juga menyembunyikan |
 | Kalender memenuhi layar | tombol maximize; pembukaan berikutnya kembali seukuran popup |
 | Tutup kalender sepenuhnya | tombol X; pembukaan berikutnya memuat ulang halamannya |
 | Kalender dalam jendela penuh | `calendar.google.com` di Brave biasa; aplikasi webnya selalu tampil sebagai popup |
@@ -40,6 +40,7 @@ kesalahannya tidak menjatuhkan GNOME Shell ([audit-perubahan](audit-perubahan.md
 | Cari / segarkan | `Ctrl+F` / `F5` |
 | Ukuran popup kalender | `CALENDAR_SIZE` di `extension.js`, lalu login ulang |
 | Ganti tombol `Super+T` | `gsettings --schemadir ~/Tools/desktop/panel-pintas@fren/schemas set org.gnome.shell.extensions.panel-pintas toggle-tasks "['<Super>t']"` |
+| Ganti tombol `Super+C` | sama, dengan kunci `toggle-calendar` |
 | Coba tanpa menyentuh data asli | `gjs -m ~/Tools/desktop/panel-pintas@fren/app.js --demo` |
 
 Titik warna = database (College merah muda, Life hijau). Status **Done** juga mengisi **Done Date** bila ada. Tenggat lewat berwarna merah.
