@@ -1,6 +1,6 @@
 # panel-pintas
 
-> Dua tombol di panel atas: Google Calendar, dan **Tugas**, popup bergaya GNOME untuk tugas Notion (database College dan Life).
+> Dua tombol di panel atas, masing-masing membuka popup: Google Calendar, dan **Tugas** untuk tugas Notion (database College dan Life).
 
 GNOME Shell 50.1, libadwaita 1.9, GJS. Sumber: [panel-pintas@fren/](panel-pintas@fren/).
 
@@ -14,8 +14,8 @@ tombol panel (extension.js) ──klik──► popup Tugas (app.js, ui.js) ─�
         └── angka ◄── $XDG_RUNTIME_DIR/tugas-count ◄── count.js, tiap 5 menit
 ```
 
-Tugas adalah aplikasi terpisah, tetapi `popup.js` membuatnya bersikap sebagai popup: menempel di bawah tombolnya, menutup sendiri saat klik di luar,
-dan tidak muncul di `Alt+Tab`, dock, atau overview. Tombol panel sengaja hanya menampilkan angka dan membuka popup. Semua kode Notion dan keyring berjalan di proses lain, supaya
+Keduanya aplikasi terpisah (kalender = aplikasi web Brave), tetapi `popup.js` membuatnya bersikap sebagai popup: menempel di bawah tombolnya, menutup sendiri saat klik di luar,
+dan tidak muncul di `Alt+Tab`, dock, atau overview. Hanya satu popup yang terbuka pada satu waktu. Tombol panel sengaja hanya menampilkan angka dan membuka popup. Semua kode Notion dan keyring berjalan di proses lain, supaya
 kesalahannya tidak menjatuhkan GNOME Shell ([audit-perubahan](audit-perubahan.md)).
 
 ---
@@ -24,6 +24,8 @@ kesalahannya tidak menjatuhkan GNOME Shell ([audit-perubahan](audit-perubahan.md
 
 | Saya ingin... | Caranya |
 |---|---|
+| Buka / sembunyikan kalender | klik ikon kalender di panel |
+| Kalender dalam jendela penuh | `calendar.google.com` di Brave biasa; aplikasi webnya selalu tampil sebagai popup |
 | Buka / sembunyikan popup Tugas | `Super+T`, atau klik `✓ n` di panel. Klik di luar juga menutupnya; tulisan yang belum disimpan tetap ada |
 | Kembali ke daftar, lalu sembunyikan | `Esc` |
 | Tutup sepenuhnya | `Ctrl+W` |
@@ -34,6 +36,7 @@ kesalahannya tidak menjatuhkan GNOME Shell ([audit-perubahan](audit-perubahan.md
 | Baca atau tambah catatan | bagian Catatan; teks baru masuk di bagian bawah halaman |
 | Tambah tugas | `Ctrl+N`, ketik, Enter; database dipilih di kanan kotak |
 | Cari / segarkan | `Ctrl+F` / `F5` |
+| Ukuran popup kalender | `CALENDAR_SIZE` di `extension.js`, lalu login ulang |
 | Ganti tombol `Super+T` | `gsettings --schemadir ~/Tools/desktop/panel-pintas@fren/schemas set org.gnome.shell.extensions.panel-pintas toggle-tasks "['<Super>t']"` |
 | Coba tanpa menyentuh data asli | `gjs -m ~/Tools/desktop/panel-pintas@fren/app.js --demo` |
 
@@ -76,7 +79,7 @@ Database lain ikut tampil bila dibagikan ke koneksi itu **dan** punya properti t
 | Semua ekstensi hilang | GNOME mematikannya setelah crash | `gsettings set org.gnome.shell disable-user-extensions false` |
 | Database tidak muncul | belum dibagikan ke koneksi | bagian 3 langkah 5 |
 | Tugas baru tanpa Assignee | izin *Read user information* belum aktif, atau workspace berisi lebih dari satu orang | aktifkan izinnya |
-| Tugas muncul sebagai jendela biasa | ekstensi mati, jadi `popup.js` tidak berjalan | `gnome-extensions enable panel-pintas@fren` |
+| Popup muncul sebagai jendela biasa | ekstensi mati, jadi `popup.js` tidak berjalan | `gnome-extensions enable panel-pintas@fren` |
 | Error jendela | | jalankan `gjs -m app.js` dari terminal |
 
 Uji: `gjs -m notion.test.js` (klien) dan `gjs -m ui.test.js` (jendela, memakai server tiruan). Token: `gjs -m token.js >/dev/null; echo $?` (0 terbaca, 2 belum ada, 3 terkunci).

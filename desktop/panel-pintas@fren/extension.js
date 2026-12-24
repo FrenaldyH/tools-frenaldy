@@ -1,4 +1,4 @@
-// Two panel buttons: the calendar web app, and the Tugas popup with its open-task count.
+// Two panel buttons, each with a popup: the calendar web app, and Tugas with its open-task count.
 // Nothing here talks to Notion or to the keyring: that code runs in other processes,
 // because a mistake inside GNOME Shell takes the whole desktop down (see audit-perubahan.md).
 import Clutter from 'gi://Clutter';
@@ -16,6 +16,7 @@ import {AppPopup} from './popup.js';
 
 // Google Calendar web app installed from Brave
 const CALENDAR_APP = 'brave-kjbdgfilnfhdoflbpgamdcdgpehopbep-Default.desktop';
+const CALENDAR_SIZE = [1080, 760];
 const TASKS_APP = 'id.fren.Tugas.desktop';
 const REFRESH_SECONDS = 300;
 const LOCKED_RETRY_SECONDS = 20;
@@ -34,24 +35,20 @@ function iconButton(name, icon, action) {
     return button;
 }
 
-function openCalendar() {
-    const app = Shell.AppSystem.get_default().lookup_app(CALENDAR_APP);
-    if (app)
-        app.activate();
-    else
-        Main.notify('Panel Pintas', 'Aplikasi Google Calendar tidak ditemukan');
-}
-
 export default class PanelPintasExtension extends Extension {
     enable() {
-        this._calendar = iconButton('Google Calendar', 'x-office-calendar-symbolic', openCalendar);
+        this._calendar = iconButton('Google Calendar', 'x-office-calendar-symbolic', () => this._calendarPopup.toggle());
         this._tasks = iconButton('Tugas', 'object-select-symbolic', () => this._popup.toggle());
         this._count = new St.Label({text: '…', y_align: Clutter.ActorAlign.CENTER});
         this._tasks.box.add_child(this._count);
         Main.panel.addToStatusArea(`${this.uuid}-calendar`, this._calendar);
         Main.panel.addToStatusArea(`${this.uuid}-tasks`, this._tasks);
 
-        this._popup = new AppPopup(this._tasks, TASKS_APP);
+        this._calendarPopup = new AppPopup(this._calendar, 'Google Calendar', CALENDAR_APP, CALENDAR_SIZE);
+        this._popup = new AppPopup(this._tasks, 'Tugas', TASKS_APP);
+        // Sent by the Tugas window on Escape, because a popup may not minimize itself
+        this._signal = Gio.DBus.session.signal_subscribe('id.fren.Tugas', 'id.fren.Tugas', 'Hide', '/id/fren/Tugas', null,
+            Gio.DBusSignalFlags.NONE, () => this._popup.hide());
         this._settings = this.getSettings();
         Main.wm.addKeybinding('toggle-tasks', this._settings, Meta.KeyBindingFlags.IGNORE_AUTOREPEAT,
             Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW, () => this._popup.toggle());
@@ -66,14 +63,16 @@ export default class PanelPintasExtension extends Extension {
 
     disable() {
         Main.wm.removeKeybinding('toggle-tasks');
+        Gio.DBus.session.signal_unsubscribe(this._signal);
         this._popup.destroy();
+        this._calendarPopup.destroy();
         this._stop.cancel();
         this._monitor.cancel();
         if (this._timer)
             GLib.source_remove(this._timer);
         this._tasks.destroy();
         this._calendar.destroy();
-        this._popup = this._settings = this._stop = this._monitor = this._file = this._timer = this._tasks = this._calendar = this._count = null;
+        this._popup = this._calendarPopup = this._settings = this._stop = this._monitor = this._file = this._timer = this._tasks = this._calendar = this._count = null;
     }
 
     _showCount() {
