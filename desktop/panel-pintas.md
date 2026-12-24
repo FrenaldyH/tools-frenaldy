@@ -15,7 +15,7 @@ GNOME Shell 50.1. Sumber: [panel-pintas@fren/](panel-pintas@fren/).
 | Tandai selesai / batalkan | klik barisnya; klik lagi untuk batal (selama belum disegarkan) |
 | Tambah tugas | pilih database dengan tombol di kanan kotak (College / Life), ketik, Enter |
 | Muat ulang daftar | "Segarkan" (otomatis tiap 5 menit) |
-| Isi tanggal, catatan | di Notion ("Buka Notion") |
+| Isi tanggal, catatan | "Buka Notion" (membuka [aplikasinya](notion.md); web hanya bila aplikasi tidak ada) |
 
 Titik warna = database (College merah muda, Life hijau). Mencentang mengubah status menjadi **Done** dan mengisi **Done Date** bila ada;
 membatalkan mengosongkannya lagi. Tenggat yang sudah lewat berwarna merah. Tampil paling banyak 15 tugas, urut tenggat.

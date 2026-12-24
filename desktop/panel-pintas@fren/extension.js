@@ -14,6 +14,7 @@ import {Notion} from './notion.js';
 
 // Google Calendar web app installed from Brave
 const CALENDAR_APP = 'brave-kjbdgfilnfhdoflbpgamdcdgpehopbep-Default.desktop';
+const NOTION_APP = 'com.notion.app.desktop.notion.desktop'; // flatpak
 const MAX_ROWS = 15;
 const REFRESH_SECONDS = 300;
 const LOCKED_RETRY_SECONDS = 20;
@@ -43,16 +44,20 @@ async function readToken(helper, unlock) {
     return {token: code === 0 ? output : null, missing: code === 2};
 }
 
+// Open an installed app, or focus it if it is already running
+function openApp(id) {
+    const app = Shell.AppSystem.get_default().lookup_app(id);
+    app?.activate();
+    return Boolean(app);
+}
+
 // Panel icon that opens (or focuses) the calendar web app
 function calendarButton() {
     const button = new PanelMenu.Button(0.5, 'Google Calendar', true);
     button.add_child(new St.Icon({icon_name: 'x-office-calendar-symbolic', style_class: 'system-status-icon'}));
     const click = new Clutter.ClickGesture();
     click.connect('recognize', () => {
-        const app = Shell.AppSystem.get_default().lookup_app(CALENDAR_APP);
-        if (app)
-            app.activate();
-        else
+        if (!openApp(CALENDAR_APP))
             Main.notify('Panel Pintas', 'Aplikasi Google Calendar tidak ditemukan');
     });
     button.add_action(click);
@@ -95,8 +100,10 @@ class TasksButton extends PanelMenu.Button {
         row.add_child(this._picker);
         this.menu.addMenuItem(row);
         this.menu.addAction('Segarkan', () => this.refresh());
-        this.menu.addAction('Buka Notion', () =>
-            Gio.AppInfo.launch_default_for_uri('https://www.notion.so', null));
+        this.menu.addAction('Buka Notion', () => {
+            if (!openApp(NOTION_APP))
+                Gio.AppInfo.launch_default_for_uri('https://www.notion.so', null);
+        });
 
         // Refresh on open, but not more than once a minute
         this.menu.connect('open-state-changed', (_, open) => {

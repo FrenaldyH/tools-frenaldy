@@ -44,7 +44,8 @@ VS Code 1.149.0, di `/usr/bin/code`.
 
 `alias bashrc='code ~/.bashrc'`. Claude Code berjalan sebagai ekstensi VS Code.
 
-Peacock memberi warna otomatis ke setiap proyek yang belum berwarna (`peacock.surpriseMeOnStartup`, urut dari 9 warna favorit; profil Default).
+Peacock memberi warna otomatis ke setiap proyek yang belum berwarna (`peacock.surpriseMeOnStartup`, urut dari 9 warna favorit gelap bernuansa Kanagawa; profil Default).
+Pengaturan berlaku per profil: tema dan pewarnaan otomatis tidak ikut ke profil *Competitive Programming* (Peacock tidak terpasang di sana). Warna yang sudah tersimpan di proyek tetap tampil di profil mana pun.
 Warnanya disimpan di `.vscode/settings.json` proyek itu. Folder `.vscode/` diabaikan di semua repo lewat
 `~/.config/git/ignore` (gitignore global); untuk repo yang memang ingin membagikannya: `git add -f .vscode/<berkas>`. Ganti: `Ctrl+Shift+P` → "Peacock: Change to a Favorite Color".
 
