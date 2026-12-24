@@ -19,6 +19,7 @@ Autostart saat login. Variety tidak menggambar apa-apa: ia mengunduh berkas lalu
 | Kutipan berikutnya | `variety --quotes-next` |
 | Matikan daemon | `variety --quit` |
 | Cek daemon jalan | `pgrep -a variety` |
+| Ubah pengaturan tanpa mematikan daemon | `variety --set-option <nama> <nilai>` (nama seperti di `variety.conf`; bukan untuk bagian `[sources]`) |
 | Ukuran unduhan | `du -sh ~/.config/variety/Downloaded/` |
 | Wallpaper menurut GNOME | `gsettings get org.gnome.desktop.background picture-uri` |
 
@@ -34,7 +35,7 @@ Autostart saat login. Variety tidak menggambar apa-apa: ia mengunduh berkas lalu
 
 ## 3. Di setup saya
 
-Konfigurasi `~/.config/variety/variety.conf`: ganti tiap 300 detik, tidak ganti saat login, kutipan aktif, jam mati.
+Konfigurasi `~/.config/variety/variety.conf`: ganti tiap 3600 detik, sumber hanya folder lukisan ([kanagawa](kanagawa.md); Bing dan Unsplash dimatikan 24 Des 2026), tidak ganti saat login, kutipan aktif, jam mati.
 Folder: `Downloaded/` (per sumber) · `Favorites/` · `Fetched/` (URL manual) · `wallpaper/` (yang aktif).
 Dependensi: ImageMagick (efek), `fortunes-min` (kutipan).
 

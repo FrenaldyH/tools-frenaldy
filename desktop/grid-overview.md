@@ -59,4 +59,4 @@ Skema diubah → `glib-compile-schemas ~/Tools/desktop/grid-overview@fren/schema
 
 ---
 
-← `shortcut.md` · → `protege.md`
+← `shortcut.md` · → `kanagawa.md`

@@ -37,7 +37,7 @@
 
 `update-time` 5 s · posisi panel 2 · semua kelompok sensor aktif (suhu, prosesor, memori, jaringan, GPU, baterai, kipas,
 voltase) · IP publik aktif · `storage-path` `/` · `monitor-cmd` `gnome-system-monitor`.
-Di panel: suhu tertinggi, memori, beban dan frekuensi CPU, uptime/load 1 menit, jaringan naik/turun, memori dan frekuensi GPU.
+Di panel (sejak 24 Des 2026): CPU, memori, suhu tertinggi.
 
 ---
 
