@@ -1,6 +1,6 @@
 // Two panel buttons, each with a popup: the calendar web app, and Tugas with its open-task count.
 // Nothing here talks to Notion or to the keyring: that code runs in other processes,
-// because a mistake inside GNOME Shell takes the whole desktop down (see audit-perubahan.md).
+// because a mistake inside GNOME Shell takes the whole desktop down.
 import Clutter from 'gi://Clutter';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';

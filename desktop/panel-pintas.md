@@ -16,7 +16,7 @@ tombol panel (extension.js) ──klik──► popup Tugas (app.js, ui.js) ─�
 
 Keduanya aplikasi terpisah (kalender = aplikasi web Brave), tetapi `popup.js` membuatnya bersikap sebagai popup: menempel di bawah tombolnya, menutup sendiri saat klik di luar,
 dan tidak muncul di `Alt+Tab`, dock, atau overview selama tertutup. Hanya satu popup yang terbuka pada satu waktu. Tombol panel sengaja hanya menampilkan angka dan membuka popup. Semua kode Notion dan keyring berjalan di proses lain, supaya
-kesalahannya tidak menjatuhkan GNOME Shell ([audit-perubahan](audit-perubahan.md)).
+kesalahannya tidak menjatuhkan GNOME Shell. Itu pernah terjadi (24 Des 2026): GNOME lalu mematikan semua ekstensi.
 
 ---
 
