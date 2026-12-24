@@ -1,7 +1,10 @@
 {
   "uuid": "panel-pintas@fren",
   "name": "Panel Pintas",
-  "description": "Panel buttons for Google Calendar (web app) and open Notion tasks.",
-  "shell-version": ["50"],
-  "version": 1
+  "description": "Panel buttons for Google Calendar (web app) and the Tugas window (Super+T).",
+  "shell-version": [
+    "50"
+  ],
+  "version": 1,
+  "settings-schema": "org.gnome.shell.extensions.panel-pintas"
 }

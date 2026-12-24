@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.panel-pintas" path="/org/gnome/shell/extensions/panel-pintas/">
+    <key name="toggle-tasks" type="as">
+      <default>['&lt;Super&gt;t']</default>
+      <summary>Show or hide the Tugas window</summary>
+    </key>
+  </schema>
+</schemalist>

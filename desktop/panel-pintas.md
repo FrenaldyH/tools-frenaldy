@@ -14,7 +14,7 @@ tombol panel (extension.js) ──klik──► jendela Tugas (app.js, ui.js) �
         └── angka ◄── $XDG_RUNTIME_DIR/tugas-count ◄── count.js, tiap 5 menit
 ```
 
-Tombol panel sengaja hanya menampilkan angka dan membuka jendela. Semua kode Notion dan keyring berjalan di proses lain, supaya
+Tugas adalah jendela aplikasi biasa, bukan popup yang menempel di panel. Tombol panel sengaja hanya menampilkan angka dan membuka jendela. Semua kode Notion dan keyring berjalan di proses lain, supaya
 kesalahannya tidak menjatuhkan GNOME Shell ([audit-perubahan](audit-perubahan.md)).
 
 ---
@@ -23,14 +23,16 @@ kesalahannya tidak menjatuhkan GNOME Shell ([audit-perubahan](audit-perubahan.md
 
 | Saya ingin... | Caranya |
 |---|---|
-| Buka jendela Tugas | klik `✓ n` di panel, atau cari "Tugas" di `Super` |
+| Buka / sembunyikan jendela Tugas | `Super+T`, atau klik `✓ n` di panel. Tekan sekali lagi untuk menyembunyikan; tulisan yang belum disimpan tetap ada |
+| Tutup sepenuhnya | `Ctrl+W` |
 | Tandai selesai / batalkan | kotak centang di daftar; "Urungkan" muncul 6 detik, sesudahnya lewat "Selesai 7 hari terakhir" |
 | Ganti status, prioritas, Role, Task type | buka tugas, klik pilihannya; klik lagi untuk melepas (kecuali status) |
 | Ganti atau hapus tenggat | tombol di baris Tenggat |
 | Ganti judul | klik judul besar, ketik, Enter |
 | Baca atau tambah catatan | bagian Catatan; teks baru masuk di bagian bawah halaman |
 | Tambah tugas | `Ctrl+N`, ketik, Enter; database dipilih di kanan kotak |
-| Cari / segarkan / tutup | `Ctrl+F` / `F5` / `Ctrl+W` |
+| Cari / segarkan | `Ctrl+F` / `F5` |
+| Ganti tombol `Super+T` | `gsettings --schemadir ~/Tools/desktop/panel-pintas@fren/schemas set org.gnome.shell.extensions.panel-pintas toggle-tasks "['<Super>t']"` |
 | Coba tanpa menyentuh data asli | `gjs -m ~/Tools/desktop/panel-pintas@fren/app.js --demo` |
 
 Titik warna = database (College merah muda, Life hijau). Status **Done** juga mengisi **Done Date** bila ada. Tenggat lewat berwarna merah.

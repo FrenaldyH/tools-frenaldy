@@ -60,6 +60,7 @@ Peacock juga menulis `.vscode/settings.json` sendiri di setiap proyek yang dibuk
 | `…dash-to-dock` `dock-fixed` | `false` | `true` |
 | `…wm.keybindings` `switch-to-workspace-1…12`, `move-to-workspace-1…12` | `Super[+Shift]+F1…F12` | 1 = `Super[+Shift]+Home`, lainnya kosong |
 | `…media-keys` `help` | kosong | `Super+F1` |
+| `Super+G` dan `Super+T` | dari ekstensi `grid-overview` dan `panel-pintas` | belum dipakai |
 | `…vitals` `hot-sensors` | 3 sensor, lalu ditambah sendiri lewat menu | 8 sensor, lihat [kanagawa](kanagawa.md) |
 
 ---

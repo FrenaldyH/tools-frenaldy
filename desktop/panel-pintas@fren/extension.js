@@ -4,6 +4,7 @@
 import Clutter from 'gi://Clutter';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
+import Meta from 'gi://Meta';
 import Shell from 'gi://Shell';
 import St from 'gi://St';
 
@@ -18,20 +19,27 @@ const REFRESH_SECONDS = 300;
 const LOCKED_RETRY_SECONDS = 20;
 const PROBLEMS = {2: '?', 3: '🔒'}; // exit codes of count.js; anything else shows '!'
 
-// Panel icon that opens an app, or focuses it if it is already running
+// Open an app or bring it to the front; hide it when it already has the focus.
+// Hiding only minimizes, so a half-written note is not lost.
+function toggleApp(name, appId) {
+    const app = Shell.AppSystem.get_default().lookup_app(appId);
+    const window = global.display.focus_window;
+    if (!app)
+        Main.notify('Panel Pintas', `Aplikasi ${name} tidak ditemukan`);
+    else if (window && Shell.WindowTracker.get_default().get_window_app(window) === app)
+        window.minimize();
+    else
+        app.activate();
+}
+
+// Panel icon for one app
 function appButton(name, icon, appId) {
     const button = new PanelMenu.Button(0.5, name, true);
     const box = new St.BoxLayout();
     box.add_child(new St.Icon({icon_name: icon, style_class: 'system-status-icon'}));
     button.add_child(box);
     const click = new Clutter.ClickGesture();
-    click.connect('recognize', () => {
-        const app = Shell.AppSystem.get_default().lookup_app(appId);
-        if (app)
-            app.activate();
-        else
-            Main.notify('Panel Pintas', `Aplikasi ${name} tidak ditemukan`);
-    });
+    click.connect('recognize', () => toggleApp(name, appId));
     button.add_action(click);
     button.box = box;
     return button;
@@ -46,6 +54,10 @@ export default class PanelPintasExtension extends Extension {
         Main.panel.addToStatusArea(`${this.uuid}-calendar`, this._calendar);
         Main.panel.addToStatusArea(`${this.uuid}-tasks`, this._tasks);
 
+        this._settings = this.getSettings();
+        Main.wm.addKeybinding('toggle-tasks', this._settings, Meta.KeyBindingFlags.IGNORE_AUTOREPEAT,
+            Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW, () => toggleApp('Tugas', TASKS_APP));
+
         // count.js and the window both write the number to this file
         this._file = Gio.File.new_for_path(`${GLib.get_user_runtime_dir()}/tugas-count`);
         this._monitor = this._file.monitor_file(Gio.FileMonitorFlags.NONE, null);
@@ -55,13 +67,14 @@ export default class PanelPintasExtension extends Extension {
     }
 
     disable() {
+        Main.wm.removeKeybinding('toggle-tasks');
         this._stop.cancel();
         this._monitor.cancel();
         if (this._timer)
             GLib.source_remove(this._timer);
         this._tasks.destroy();
         this._calendar.destroy();
-        this._stop = this._monitor = this._file = this._timer = this._tasks = this._calendar = this._count = null;
+        this._settings = this._stop = this._monitor = this._file = this._timer = this._tasks = this._calendar = this._count = null;
     }
 
     _showCount() {

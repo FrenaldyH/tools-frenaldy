@@ -2,7 +2,7 @@
 
 > Daftar shortcut keyboard yang aktif di laptop ini, pada tingkat sistem (GNOME): jendela, workspace, tiling, aplikasi di dock, layar, dan shortcut global aplikasi.
 
-GNOME Shell 50.1, sesi **Wayland**, Ubuntu Tiling Assistant (versi 54) aktif. Dicek 23 Des 2026.
+GNOME Shell 50.1, sesi **Wayland**, Ubuntu Tiling Assistant (versi 54) aktif. Dicek 24 Des 2026.
 Shortcut terminal, editor, dan shell **tidak disalin ke sini**; lihat bagian 8.
 
 ---
@@ -30,6 +30,7 @@ Shortcut terminal, editor, dan shell **tidak disalin ke sini**; lihat bagian 8.
 | Pindahkan / ubah ukuran dengan keyboard | `Alt+F7` / `Alt+F8` | bawaan |
 | Tampilkan desktop | `Super+D`, `Ctrl+Alt+D`, `Ctrl+Super+D` | bawaan |
 | Jalankan perintah | `Alt+F2` | bawaan |
+| Buka / sembunyikan jendela Tugas | `Super+T` | [panel-pintas](panel-pintas.md) (buatan sendiri) |
 | Lompat ke workspace 1–12 | `Super+F1` … `Super+F12` | diubah |
 | Bawa jendela ke workspace 1–12 | `Super+Shift+F1` … `Super+Shift+F12` | diubah |
 | Pindah workspace kiri / kanan | `Super+PageUp` / `Super+PageDown`, `Super+Alt+←/→`, `Ctrl+Alt+←/→` | bawaan |
@@ -156,7 +157,7 @@ Catatan lain:
 Shortcut GNOME yang saya ubah (23 Des 2026): `switch-to-workspace-1…12` dan `move-to-workspace-1…12` (`Super[+Shift]+F1…F12`), serta `help` yang dikosongkan.
 Jumlah workspace dinamis (bawaan), lihat [workspace-switching](workspace-switching.md).
 Perbedaan lain dari bawaan berasal dari ekstensi Tiling Assistant (membuat `toggle-tiled-left/right` dan tiling tepi layar
-dikosongkan) dan `Super+G` dari [grid-overview](grid-overview.md) (23 Des 2026), plus opsi `maximize-with-gap` dan `tiling-popup-all-workspace` yang bernilai `true` (siapa yang mengaturnya belum saya cek).
+dikosongkan) serta `Super+G` dari [grid-overview](grid-overview.md) dan `Super+T` dari [panel-pintas](panel-pintas.md), plus opsi `maximize-with-gap` dan `tiling-popup-all-workspace` yang bernilai `true` (siapa yang mengaturnya belum saya cek).
 Dock di sisi kiri dan tetap (`dock-fixed`). Shortcut global aplikasi: Notion dan Zoom (bagian 7).
 `Alt+Tab` hanya menampilkan jendela di workspace aktif: itu juga **nilai bawaan skema** di sistem ini (`current-workspace-only = true`, `dconf` kosong), bukan
 setelan yang saya ubah.
