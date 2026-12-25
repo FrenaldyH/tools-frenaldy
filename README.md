@@ -160,6 +160,8 @@ Koleksi ini dijelajahi lewat perintah `tools` (script di `~/.local/bin/tools`):
 
 - `tools` atau `tools --help` — tampilkan semua tool, dikelompokkan per kategori.
 - `tools <nama>` — buka cheat sheet satu tool (mis. `tools nmap`).
+- `tools` + spasi + `Tab` dua kali — lihat semua nama; `tools w` + `Tab` menyaring yang berawalan `w`. Aturannya di
+  `~/.local/share/bash-completion/completions/tools`, dan namanya dibaca dari README ini.
 
 Daftar di `tools --help` **otomatis diurutkan abjad** — baik **kategorinya**
 maupun **tool di dalam** tiap kategori. Jadi entri baru (atau bahkan kategori
