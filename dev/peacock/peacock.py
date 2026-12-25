@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Unique, muted VS Code window colors per project (uses the Peacock extension's settings).
 
-  warna                  list all projects and their colors
-  warna acak [folder]    new random color for one project (default: current folder)
-  warna perbaiki         give every duplicate its own color
+  peacock-list                list all projects and their colors
+  peacock-shuffle [folder]    new random color for one project (default: current folder)
+  peacock-fix                 give every duplicate its own color
+
+One script, three symlinks in ~/.local/bin: the name it is called by picks the action.
 """
 import colorsys
 import json
@@ -145,7 +147,7 @@ def refill_queue(used):
     if count != 1:
         sys.exit("Daftar peacock.favoriteColors tidak ditemukan di settings.json; antrean warna tidak diubah.")
     parse(text)  # never write a file VS Code cannot read
-    shutil.copy(file, file.with_name("settings.json.bak-warna"))
+    shutil.copy(file, file.with_name("settings.json.bak-peacock"))
     file.write_text(text)
 
 
@@ -165,7 +167,7 @@ def show():
     for name, color in projects:
         print(swatch(color), color, name, "  <- KEMBAR" if colors.count(color) > 1 else "")
     double = len(colors) != len(set(colors))
-    print("\nAda yang kembar. Jalankan: warna perbaiki" if double else f"\n{len(colors)} proyek, semua warnanya berbeda.")
+    print("\nAda yang kembar. Jalankan: peacock-fix" if double else f"\n{len(colors)} proyek, semua warnanya berbeda.")
 
 
 def recolor(folder):
@@ -175,16 +177,18 @@ def recolor(folder):
     print(swatch(color), color, short(folder), "  (mirip dengan warna lain; pilihan yang tersisa sedikit)" if room < SIMILAR else "")
 
 
-def main(args):
-    command = args[0] if args else ""
-    if command == "acak" and len(args) <= 2:
-        folder = Path(args[1] if len(args) == 2 else ".").resolve()
+def main(command, args):
+    if any(a.startswith("-") for a in args):
+        print(__doc__.strip())
+        sys.exit(0 if args[0] in ("-h", "--help") else 2)
+    if command == "peacock-shuffle" and len(args) <= 1:
+        folder = Path(args[0] if args else ".").resolve()
         if not folder.is_dir():
             sys.exit(f"Folder tidak ada: {folder}")
         recolor(folder)
         extra = {str(folder): parse(color_file(folder).read_text())["peacock.color"]}
         refill_queue({*local_projects().values(), *remote_projects().values(), *extra.values()})
-    elif command == "perbaiki" and len(args) == 1:
+    elif command == "peacock-fix" and not args:
         seen, fixed = set(remote_projects().values()), 0
         for folder, color in local_projects().items():
             if color in seen:
@@ -193,12 +197,12 @@ def main(args):
             seen.add(color)
         refill_queue({*local_projects().values(), *remote_projects().values()})
         print(f"{fixed} proyek diganti." if fixed else "Tidak ada yang kembar.")
-    elif not args:
+    elif command == "peacock-list" and not args:
         show()
     else:
         print(__doc__.strip())
-        sys.exit(0 if command in ("-h", "--help") else 2)
+        sys.exit(2)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    main(Path(sys.argv[0]).name, sys.argv[1:])
